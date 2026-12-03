@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STATIC GK GS MASTER - Smart MCQ</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: #0a1120; color: #fff; margin: 0; padding: 16px; }
+  .header { text-align: left; max-width: 500px; margin: 0 auto 16px; }
+  .brand { font-size: 13px; color: #8b9bb4; font-weight: 700; letter-spacing: 0.5px; }
+  .tg-link { color: #38bdf8; text-decoration: none; font-size: 14px; display: block; margin: 4px 0 10px; }
+  .card { background: #131c31; border-top: 4px solid #f59e0b; border-radius: 14px; padding: 22px; max-width: 500px; margin: 0 auto; box-shadow: 0 10px 25px rgba(0,0,0,0.4); }
+  h2 { text-align: center; color: #93c5fd; margin-top: 0; font-size: 20px; }
+  .sub { text-align: center; color: #94a3b8; font-size: 13px; margin-bottom: 18px; }
+  .btn-start { width: 100%; background: #f59e0b; color: #fff; border: none; border-radius: 10px; padding: 14px; font-size: 16px; font-weight: 700; cursor: pointer; margin-bottom: 12px; }
+  .btn-start span, .btn-practice span { display: block; font-size: 11px; font-weight: 400; margin-top: 4px; opacity: 0.9; }
+  .btn-practice { width: 100%; background: #172544; color: #fff; border: 1px solid #2d4373; border-radius: 10px; padding: 14px; font-size: 16px; font-weight: 700; cursor: pointer; margin-bottom: 18px; }
+  .lang-toggle { display: flex; justify-content: center; gap: 6px; }
+  .lang-btn { background: #1e293b; color: #94a3b8; border: 1px solid #334155; padding: 6px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+  .lang-btn.active { background: #2563eb; color: #fff; border-color: #2563eb; }
+  .hidden { display: none; }
+  .opt { display: block; width: 100%; text-align: left; background: #1e293b; color: #e2e8f0; border: 1px solid #334155; padding: 12px; border-radius: 8px; margin: 8px 0; cursor: pointer; font-size: 14px; }
+  .opt.correct { background: #14532d; border-color: #22c55e; }
+  .opt.wrong { background: #7f1d1d; border-color: #ef4444; }
+  .opt.selected { border-color: #f59e0b; background: #292524; }
+  .exp { background: #0f172a; border-left: 3px solid #38bdf8; padding: 10px; margin-top: 10px; font-size: 13px; color: #cbd5e1; border-radius: 4px; }
+  .top-bar { display: flex; justify-content: space-between; font-size: 13px; color: #fbbf24; margin-bottom: 12px; }
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="brand">STATIC GK GS MASTER</div>
+  <a class="tg-link" href="https://t.me/staticgkgsmaster" target="_blank">t.me/staticgkgsmaster</a>
+</div>
+
+<div id="home-screen" class="card">
+  <h2 id="quiz-title">General Science Smart MCQ – Set 1</h2>
+  <div class="sub">Choose how you want to attempt this set</div>
+  <button class="btn-start" onclick="startQuiz('test')">Start Test<span>timer · submit · full result</span></button>
+  <button class="btn-practice" onclick="startQuiz('practice')">Practice Mode<span>no timer · answer and explanation instantly</span></button>
+  <div class="lang-toggle">
+    <button id="btn-en" class="lang-btn active" onclick="setLang('en')">English</button>
+    <button id="btn-hi" class="lang-btn" onclick="setLang('hi')">हिंदी</button>
+  </div>
+</div>
+
+<div id="quiz-screen" class="card hidden">
+  <div class="top-bar">
+    <span id="q-count">Q 1/2</span>
+    <span id="timer">02:00</span>
+  </div>
+  <div id="q-text" style="font-size:16px; font-weight:600; margin-bottom:12px;"></div>
+  <div id="options"></div>
+  <div id="explanation" class="exp hidden"></div>
+  <button id="next-btn" class="btn-start" style="margin-top:14px;" onclick="nextQuestion()">Next</button>
+</div>
+
+<div id="result-screen" class="card hidden">
+  <h2>Test Result</h2>
+  <p id="score-text" style="text-align:center; font-size:18px;"></p>
+  <button class="btn-start" onclick="location.reload()">Restart</button>
+</div>
+
+<script>
+const questions = [
+  {
+    en: "Which vitamin is synthesized in the human skin in the presence of sunlight?",
+    hi: "सूर्य के प्रकाश की उपस्थिति में मानव त्वचा में किस विटामिन का संश्लेषण होता है?",
+    opts_en: ["(a) Vitamin A", "(b) Vitamin B12", "(c) Vitamin C", "(d) Vitamin D"],
+    opts_hi: ["(a) विटामिन A", "(b) विटामिन B12", "(c) विटामिन C", "(d) विटामिन D"],
+    ans: 3,
+    exp_en: "UV rays convert 7-dehydrocholesterol in skin into Vitamin D3.",
+    exp_hi: "पराबैंगनी किरणें त्वचा में मौजूद 7-डीहाइड्रोकोलेस्ट्रॉल को विटामिन D3 में बदल देती हैं।"
+  },
+  {
+    en: "What is the SI unit of electric current?",
+    hi: "विद्युत धारा का SI मात्रक क्या है?",
+    opts_en: ["(a) Volt", "(b) Ampere", "(c) Ohm", "(d) Watt"],
+    opts_hi: ["(a) वोल्ट", "(b) एम्पीयर", "(c) ओम", "(d) वाट"],
+    ans: 1,
+    exp_en: "Ampere (A) is the SI base unit of electric current.",
+    exp_hi: "एम्पीयर (A) विद्युत धारा का मूल SI मात्रक है।"
+  }
+];
+
+let lang = 'en', mode = 'test', idx = 0, score = 0, userAns = [], timeLeft = 120, timerId;
+
+function setLang(l) {
+  lang = l;
+  document.getElementById('btn-en').classList.toggle('active', l === 'en');
+  document.getElementById('btn-hi').classList.toggle('active', l === 'hi');
+}
+
+function startQuiz(m) {
+  mode = m; idx = 0; score = 0; userAns = [];
+  document.getElementById('home-screen').classList.add('hidden');
+  document.getElementById('quiz-screen').classList.remove('hidden');
+  if (mode === 'test') {
+    timerId = setInterval(() => {
+      timeLeft--;
+      let min = String(Math.floor(timeLeft/60)).padStart(2,'0');
+      let sec = String(timeLeft%60).padStart(2,'0');
+      document.getElementById('timer').innerText = min + ":" + sec;
+      if (timeLeft <= 0) showResult();
+    }, 1000);
+  } else {
+    document.getElementById('timer').innerText = "Practice Mode";
+  }
+  renderQ();
+}
+
+function renderQ() {
+  const q = questions[idx];
+  document.getElementById('q-count').innerText = `Q ${idx+1}/${questions.length}`;
+  document.getElementById('q-text').innerText = lang === 'en' ? q.en : q.hi;
+  const optsDiv = document.getElementById('options');
+  optsDiv.innerHTML = '';
+  document.getElementById('explanation').classList.add('hidden');
+  const opts = lang === 'en' ? q.opts_en : q.opts_hi;
+  opts.forEach((o, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'opt';
+    btn.innerText = o;
+    btn.onclick = () => selectOpt(i, btn);
+    optsDiv.appendChild(btn);
+  });
+  document.getElementById('next-btn').innerText = idx === questions.length - 1 ? "Submit" : "Next";
+}
+
+function selectOpt(i, btn) {
+  const q = questions[idx];
+  const all = document.querySelectorAll('.opt');
+  if (mode === 'practice') {
+    all.forEach(b => b.disabled = true);
+    if (i === q.ans) { btn.classList.add('correct'); score++; }
+    else { btn.classList.add('wrong'); all[q.ans].classList.add('correct'); }
+    const exp = document.getElementById('explanation');
+    exp.innerText = lang === 'en' ? q.exp_en : q.exp_hi;
+    exp.classList.remove('hidden');
+  } else {
+    all.forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    userAns[idx] = i;
+  }
+}
+
+function nextQuestion() {
+  if (mode === 'test' && userAns[idx] === questions[idx].ans) score++;
+  if (idx < questions.length - 1) { idx++; renderQ(); }
+  else showResult();
+}
+
+function showResult() {
+  clearInterval(timerId);
+  document.getElementById('quiz-screen').classList.add('hidden');
+  document.getElementById('result-screen').classList.remove('hidden');
+  document.getElementById('score-text').innerText = `Your Score: ${score} / ${questions.length}`;
+}
+</script>
+</body>
+</html>
