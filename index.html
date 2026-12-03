@@ -3,28 +3,34 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>STATIC GK GS MASTER - Smart MCQ</title>
+<title>STATIC GK GS MASTER - Indian Polity Tough MCQ</title>
 <style>
   body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: #0a1120; color: #fff; margin: 0; padding: 16px; }
-  .header { text-align: left; max-width: 500px; margin: 0 auto 16px; }
+  .header { text-align: left; max-width: 540px; margin: 0 auto 16px; }
   .brand { font-size: 13px; color: #8b9bb4; font-weight: 700; letter-spacing: 0.5px; }
   .tg-link { color: #38bdf8; text-decoration: none; font-size: 14px; display: block; margin: 4px 0 10px; }
-  .card { background: #131c31; border-top: 4px solid #f59e0b; border-radius: 14px; padding: 22px; max-width: 500px; margin: 0 auto; box-shadow: 0 10px 25px rgba(0,0,0,0.4); }
+  .card { background: #131c31; border-top: 4px solid #f59e0b; border-radius: 14px; padding: 20px; max-width: 540px; margin: 0 auto; box-shadow: 0 10px 25px rgba(0,0,0,0.4); }
   h2 { text-align: center; color: #93c5fd; margin-top: 0; font-size: 20px; }
   .sub { text-align: center; color: #94a3b8; font-size: 13px; margin-bottom: 18px; }
   .btn-start { width: 100%; background: #f59e0b; color: #fff; border: none; border-radius: 10px; padding: 14px; font-size: 16px; font-weight: 700; cursor: pointer; margin-bottom: 12px; }
-  .btn-start span, .btn-practice span { display: block; font-size: 11px; font-weight: 400; margin-top: 4px; opacity: 0.9; }
+  .btn-start span, .btn-practice span { display: block; font-size: 11px; font-weight: 400; margin-top: 4px; opacity: 0.95; }
   .btn-practice { width: 100%; background: #172544; color: #fff; border: 1px solid #2d4373; border-radius: 10px; padding: 14px; font-size: 16px; font-weight: 700; cursor: pointer; margin-bottom: 18px; }
-  .lang-toggle { display: flex; justify-content: center; gap: 6px; }
-  .lang-btn { background: #1e293b; color: #94a3b8; border: 1px solid #334155; padding: 6px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+  .lang-toggle { display: flex; justify-content: center; gap: 8px; }
+  .lang-btn { background: #1e293b; color: #94a3b8; border: 1px solid #334155; padding: 7px 18px; border-radius: 8px; cursor: pointer; font-weight: 600; }
   .lang-btn.active { background: #2563eb; color: #fff; border-color: #2563eb; }
   .hidden { display: none; }
-  .opt { display: block; width: 100%; text-align: left; background: #1e293b; color: #e2e8f0; border: 1px solid #334155; padding: 12px; border-radius: 8px; margin: 8px 0; cursor: pointer; font-size: 14px; }
+  .opt { display: block; width: 100%; text-align: left; background: #1e293b; color: #e2e8f0; border: 1px solid #334155; padding: 12px; border-radius: 8px; margin: 8px 0; cursor: pointer; font-size: 14px; line-height: 1.4; }
   .opt.correct { background: #14532d; border-color: #22c55e; }
   .opt.wrong { background: #7f1d1d; border-color: #ef4444; }
   .opt.selected { border-color: #f59e0b; background: #292524; }
-  .exp { background: #0f172a; border-left: 3px solid #38bdf8; padding: 10px; margin-top: 10px; font-size: 13px; color: #cbd5e1; border-radius: 4px; }
-  .top-bar { display: flex; justify-content: space-between; font-size: 13px; color: #fbbf24; margin-bottom: 12px; }
+  .exp { background: #0f172a; border-left: 3px solid #38bdf8; padding: 10px; margin-top: 10px; font-size: 13px; color: #cbd5e1; border-radius: 4px; line-height: 1.5; }
+  .top-bar { display: flex; justify-content: space-between; font-size: 13px; color: #fbbf24; margin-bottom: 12px; font-weight: 600; }
+  .nav-row { display: flex; gap: 10px; margin-top: 14px; }
+  .btn-prev { width: 40%; background: #334155; color: #fff; border: none; border-radius: 10px; padding: 14px; font-size: 15px; font-weight: 600; cursor: pointer; }
+  .review-box { background: #0f172a; border: 1px solid #1e293b; border-radius: 10px; padding: 14px; margin-top: 14px; font-size: 13.5px; line-height: 1.5; }
+  .badge-ok { color: #4ade80; font-weight: 700; }
+  .badge-no { color: #f87171; font-weight: 700; }
+  .badge-skip { color: #94a3b8; font-weight: 700; }
 </style>
 </head>
 <body>
@@ -34,9 +40,9 @@
 </div>
 
 <div id="home-screen" class="card">
-  <h2 id="quiz-title">General Science Smart MCQ – Set 1</h2>
-  <div class="sub">Choose how you want to attempt this set</div>
-  <button class="btn-start" onclick="startQuiz('test')">Start Test<span>timer · submit · full result</span></button>
+  <h2>Indian Polity Hard MCQ – Set 1</h2>
+  <div class="sub">20 Questions · 10 Minutes · No Negative Marking</div>
+  <button class="btn-start" onclick="startQuiz('test')">Start Test<span>10 minutes · timer · submit · full result & explanation</span></button>
   <button class="btn-practice" onclick="startQuiz('practice')">Practice Mode<span>no timer · answer and explanation instantly</span></button>
   <div class="lang-toggle">
     <button id="btn-en" class="lang-btn active" onclick="setLang('en')">English</button>
@@ -46,44 +52,210 @@
 
 <div id="quiz-screen" class="card hidden">
   <div class="top-bar">
-    <span id="q-count">Q 1/2</span>
-    <span id="timer">02:00</span>
+    <span id="q-count">Q 1/20</span>
+    <span id="timer">10:00</span>
   </div>
-  <div id="q-text" style="font-size:16px; font-weight:600; margin-bottom:12px;"></div>
+  <div id="q-text" style="font-size:15.5px; font-weight:600; margin-bottom:12px; line-height:1.5; white-space:pre-line;"></div>
   <div id="options"></div>
   <div id="explanation" class="exp hidden"></div>
-  <button id="next-btn" class="btn-start" style="margin-top:14px;" onclick="nextQuestion()">Next</button>
+  <div class="nav-row">
+    <button id="prev-btn" class="btn-prev" onclick="prevQuestion()">Previous</button>
+    <button id="next-btn" class="btn-start" style="margin-bottom:0;" onclick="nextQuestion()">Next</button>
+  </div>
 </div>
 
 <div id="result-screen" class="card hidden">
-  <h2>Test Result</h2>
-  <p id="score-text" style="text-align:center; font-size:18px;"></p>
-  <button class="btn-start" onclick="location.reload()">Restart</button>
+  <h2>Test Result & Solutions</h2>
+  <div id="score-summary" style="text-align:center; background:#0f172a; padding:14px; border-radius:10px; margin-bottom:14px;"></div>
+  <div id="solutions-list"></div>
+  <button class="btn-start" style="margin-top:16px;" onclick="location.reload()">Restart Test</button>
 </div>
 
 <script>
 const questions = [
   {
-    en: "Which vitamin is synthesized in the human skin in the presence of sunlight?",
-    hi: "सूर्य के प्रकाश की उपस्थिति में मानव त्वचा में किस विटामिन का संश्लेषण होता है?",
-    opts_en: ["(a) Vitamin A", "(b) Vitamin B12", "(c) Vitamin C", "(d) Vitamin D"],
-    opts_hi: ["(a) विटामिन A", "(b) विटामिन B12", "(c) विटामिन C", "(d) विटामिन D"],
-    ans: 3,
-    exp_en: "UV rays convert 7-dehydrocholesterol in skin into Vitamin D3.",
-    exp_hi: "पराबैंगनी किरणें त्वचा में मौजूद 7-डीहाइड्रोकोलेस्ट्रॉल को विटामिन D3 में बदल देती हैं।"
+    en: "Under Article 356, a Proclamation of President's Rule must be approved by both Houses of Parliament within:",
+    hi: "अनुच्छेद 356 के तहत राष्ट्रपति शासन की उद्घोषणा को संसद के दोनों सदनों द्वारा कितने समय के भीतर अनुमोदित किया जाना आवश्यक है?",
+    opts_en: ["(a) 1 month by special majority", "(b) 2 months by simple majority", "(c) 2 months by special majority", "(d) 6 months by simple majority"],
+    opts_hi: ["(a) विशेष बहुमत से 1 माह के भीतर", "(b) साधारण बहुमत से 2 माह के भीतर", "(c) विशेष बहुमत से 2 माह के भीतर", "(d) साधारण बहुमत से 6 माह के भीतर"],
+    ans: 1,
+    exp_en: "Under Article 356(3), a proclamation imposing President's Rule must be approved by both Houses of Parliament within 2 months by a simple majority.",
+    exp_hi: "अनुच्छेद 356(3) के अनुसार राष्ट्रपति शासन की उद्घोषणा को जारी होने की तारीख से 2 माह के भीतर संसद के दोनों सदनों द्वारा साधारण बहुमत से पारित होना अनिवार्य है।"
   },
   {
-    en: "What is the SI unit of electric current?",
-    hi: "विद्युत धारा का SI मात्रक क्या है?",
-    opts_en: ["(a) Volt", "(b) Ampere", "(c) Ohm", "(d) Watt"],
-    opts_hi: ["(a) वोल्ट", "(b) एम्पीयर", "(c) ओम", "(d) वाट"],
+    en: "Which of the following is NOT a ground for declaring National Emergency under Article 352 after the 44th Constitutional Amendment Act, 1978?",
+    hi: "44वें संविधान संशोधन अधिनियम, 1978 के बाद निम्नलिखित में से कौन-सा अनुच्छेद 352 के तहत राष्ट्रीय आपातकाल घोषित करने का आधार नहीं है?",
+    opts_en: ["(a) War", "(b) External Aggression", "(c) Armed Rebellion", "(d) Internal Disturbance"],
+    opts_hi: ["(a) युद्ध", "(b) बाह्य आक्रमण", "(c) सशस्त्र विद्रोह", "(d) आंतरिक अशांति"],
+    ans: 3,
+    exp_en: "The 44th Amendment Act (1978) replaced the term 'Internal Disturbance' with 'Armed Rebellion' in Article 352.",
+    exp_hi: "44वें संविधान संशोधन (1978) द्वारा अनुच्छेद 352 में 'आंतरिक अशांति' (Internal Disturbance) शब्द को हटाकर 'सशस्त्र विद्रोह' (Armed Rebellion) जोड़ा गया।"
+  },
+  {
+    en: "In which landmark case did the Supreme Court rule that 'Secularism' and 'Federalism' are part of the Basic Structure of the Constitution, and Judicial Review applies to Article 356?",
+    hi: "किस ऐतिहासिक वाद में सर्वोच्च न्यायालय ने निर्णय दिया कि 'पंथनिरपेक्षता' और 'संघवाद' संविधान के मूल ढांचे का भाग हैं तथा अनुच्छेद 356 न्यायिक समीक्षा के अधीन है?",
+    opts_en: ["(a) Minerva Mills Case (1980)", "(b) S.R. Bommai Case (1994)", "(c) I.R. Coelho Case (2007)", "(d) Kihoto Hollohan Case (1992)"],
+    opts_hi: ["(a) मिनर्वा मिल्स वाद (1980)", "(b) एस.आर. बोम्मई वाद (1994)", "(c) आई.आर. कोएल्हो वाद (2007)", "(d) किहोतो होलोहन वाद (1992)"],
     ans: 1,
-    exp_en: "Ampere (A) is the SI base unit of electric current.",
-    exp_hi: "एम्पीयर (A) विद्युत धारा का मूल SI मात्रक है।"
+    exp_en: "In S.R. Bommai vs. Union of India (1994), a 9-judge bench held that dismissal of a state government under Art. 356 is subject to judicial review and affirmed secularism and federalism as basic features.",
+    exp_hi: "एस.आर. बोम्मई बनाम भारत संघ (1994) वाद में 9 न्यायाधीशों की पीठ ने अनुच्छेद 356 के प्रयोग को न्यायिक समीक्षा के अधीन माना तथा पंथनिरपेक्षता व संघवाद को मूल ढांचा घोषित किया।"
+  },
+  {
+    en: "Which Constitutional Amendment curtailed the power of Judicial Review of the Supreme Court and High Courts, which was later struck down in the Minerva Mills case?",
+    hi: "किस संविधान संशोधन ने सर्वोच्च न्यायालय और उच्च न्यायालयों की न्यायिक समीक्षा की शक्ति को कम किया था, जिसे बाद में मिनर्वा मिल्स वाद में रद्द कर दिया गया?",
+    opts_en: ["(a) 24th Amendment Act", "(b) 38th Amendment Act", "(c) 42nd Amendment Act", "(d) 44th Amendment Act"],
+    opts_hi: ["(a) 24वां संशोधन अधिनियम", "(b) 38वां संशोधन अधिनियम", "(c) 42वां संशोधन अधिनियम", "(d) 44वां संशोधन अधिनियम"],
+    ans: 2,
+    exp_en: "Section 55 of the 42nd Amendment Act (1976) inserted clauses (4) and (5) in Article 368 to bar judicial review of constitutional amendments, which was invalidated in Minerva Mills (1980).",
+    exp_hi: "42वें संशोधन अधिनियम (1976) की धारा 55 द्वारा अनुच्छेद 368 में खंड (4) और (5) जोड़कर संविधान संशोधनों को न्यायिक समीक्षा से बाहर किया गया था, जिसे मिनर्वा मिल्स (1980) में असंवैधानिक घोषित किया गया।"
+  },
+  {
+    en: "Consider the following regarding Money Bill (Article 110):\n1. It can be introduced only in Lok Sabha on the recommendation of the President.\n2. Rajya Sabha can amend or reject a Money Bill.\n3. Joint sitting under Article 108 applies to a Money Bill.\nWhich statement(s) is/are correct?",
+    hi: "धन विधेयक (अनुच्छेद 110) के संबंध में निम्नलिखित कथनों पर विचार करें:\n1. इसे केवल राष्ट्रपति की सिफारिश पर लोकसभा में ही पेश किया जा सकता है।\n2. राज्यसभा धन विधेयक में संशोधन या उसे अस्वीकार कर सकती है।\n3. अनुच्छेद 108 के तहत संयुक्त बैठक धन विधेयक पर लागू होती है।\nकौन-सा/से कथन सही है/हैं?",
+    opts_en: ["(a) 1 only", "(b) 1 and 2 only", "(c) 2 and 3 only", "(d) 1, 2 and 3"],
+    opts_hi: ["(a) केवल 1", "(b) केवल 1 और 2", "(c) केवल 2 और 3", "(d) 1, 2 और 3"],
+    ans: 0,
+    exp_en: "Only statement 1 is correct. Rajya Sabha cannot amend or reject a Money Bill (can only delay it for 14 days), and there is no provision for a joint sitting for a Money Bill.",
+    exp_hi: "केवल कथन 1 सही है। राज्यसभा धन विधेयक को संशोधित या अस्वीकार नहीं कर सकती (अधिकतम 14 दिन रोक सकती है), और धन विधेयक पर संयुक्त बैठक का प्रावधान नहीं है।"
+  },
+  {
+    en: "Under which Article can Parliament legislate on a subject in the State List in the 'national interest'?",
+    hi: "किस अनुच्छेद के तहत संसद 'राष्ट्रीय हित' में राज्य सूची के किसी विषय पर कानून बना सकती है?",
+    opts_en: ["(a) Article 249", "(b) Article 250", "(c) Article 252", "(d) Article 253"],
+    opts_hi: ["(a) अनुच्छेद 249", "(b) अनुच्छेद 250", "(c) अनुच्छेद 252", "(d) अनुच्छेद 253"],
+    ans: 0,
+    exp_en: "Under Article 249, if the Rajya Sabha passes a resolution supported by not less than two-thirds of members present and voting in national interest, Parliament becomes competent to legislate on that State List matter.",
+    exp_hi: "अनुच्छेद 249 के तहत यदि राज्यसभा उपस्थित और मतदान करने वाले सदस्यों के कम से कम दो-तिहाई बहुमत से राष्ट्रीय हित में प्रस्ताव पारित करे, तो संसद राज्य सूची के विषय पर कानून बना सकती है।"
+  },
+  {
+    en: "The power of the President to promulgate an Ordinance under Article 123 is:",
+    hi: "अनुच्छेद 123 के तहत राष्ट्रपति की अध्यादेश जारी करने की शक्ति किस प्रकार की है?",
+    opts_en: ["(a) Parallel to Parliament even when both Houses are in session", "(b) Co-extensive with the legislative power of Parliament", "(c) Immune from Judicial Review", "(d) Discretionary power of the President"],
+    opts_hi: ["(a) दोनों सदनों के सत्र में होने पर भी संसद के समानांतर", "(b) संसद की विधायी शक्ति के सह-विस्तृत (Co-extensive)", "(c) न्यायिक समीक्षा से पूर्णतः मुक्त", "(d) राष्ट्रपति की स्वविवेकी शक्ति"],
+    ans: 1,
+    exp_en: "An Ordinance under Art. 123 has the same force and effect as an Act of Parliament and is co-extensive with Parliament's legislative power, issued on Council of Ministers' advice when either or both Houses are not in session.",
+    exp_hi: "अनुच्छेद 123 के तहत अध्यादेश की शक्ति संसद की विधायी शक्ति के सह-विस्तृत होती है; इसे मंत्रिपरिषद की सलाह पर तब जारी किया जाता है जब संसद के दोनों या कोई एक सदन सत्र में न हो।"
+  },
+  {
+    en: "Which of the following writs is issued by a higher court to a lower court or tribunal to prevent it from exceeding its jurisdiction?",
+    hi: "निम्नलिखित में से कौन-सी रिट किसी उच्च न्यायालय द्वारा निचली अदालत या अधिकरण को अपने अधिकार क्षेत्र से बाहर जाने से रोकने के लिए जारी की जाती है?",
+    opts_en: ["(a) Mandamus", "(b) Prohibition", "(c) Certiorari", "(d) Quo-Warranto"],
+    opts_hi: ["(a) परमादेश (Mandamus)", "(b) प्रतिषेध (Prohibition)", "(c) उत्प्रेषण (Certiorari)", "(d) अधिकार-पृच्छा (Quo-Warranto)"],
+    ans: 1,
+    exp_en: "Prohibition ('to forbid') is issued by a higher court to a lower court or tribunal to prevent it from exceeding its jurisdiction while proceedings are still pending.",
+    exp_hi: "प्रतिषेध (Prohibition) का अर्थ 'रोकना' है; यह कार्यवाही लंबित रहने के दौरान निचली अदालत को अधिकार क्षेत्र का अतिक्रमण करने से रोकने के लिए जारी की जाती है।"
+  },
+  {
+    en: "Who decides the question of disqualification of a Member of Parliament on grounds OTHER than defection under the 10th Schedule?",
+    hi: "दसवीं अनुसूची (दलबदल) के अलावा अन्य आधारों पर संसद सदस्य की अयोग्यता के प्रश्न का निर्णय कौन करता है?",
+    opts_en: ["(a) Speaker of Lok Sabha / Chairman of Rajya Sabha", "(b) Election Commission of India", "(c) President on the advice of the Election Commission", "(d) Supreme Court of India"],
+    opts_hi: ["(a) लोकसभा अध्यक्ष / राज्यसभा सभापति", "(b) भारत निर्वाचन आयोग", "(c) निर्वाचन आयोग की सलाह पर राष्ट्रपति", "(d) भारत का सर्वोच्च न्यायालय"],
+    ans: 2,
+    exp_en: "Under Article 103, the President's decision is final on disqualifications under Article 102(1), and the President must act according to the opinion of the Election Commission.",
+    exp_hi: "अनुच्छेद 103 के तहत अनुच्छेद 102(1) के अंतर्गत अयोग्यता के प्रश्न पर राष्ट्रपति का निर्णय अंतिम होता है, जो निर्वाचन आयोग की राय के अनुसार कार्य करता है।"
+  },
+  {
+    en: "Which of the following is NOT a Constitutional Body?",
+    hi: "निम्नलिखित में से कौन एक संवैधानिक निकाय (Constitutional Body) नहीं है?",
+    opts_en: ["(a) National Commission for Backward Classes (NCBC)", "(b) Goods and Services Tax (GST) Council", "(c) Central Vigilance Commission (CVC)", "(d) Special Officer for Linguistic Minorities"],
+    opts_hi: ["(a) राष्ट्रीय पिछड़ा वर्ग आयोग (NCBC)", "(b) वस्तु एवं सेवा कर (GST) परिषद", "(c) केंद्रीय सतर्कता आयोग (CVC)", "(d) भाषाई अल्पसंख्यकों के लिए विशेष अधिकारी"],
+    ans: 2,
+    exp_en: "CVC is a statutory body created by the CVC Act, 2003. NCBC (Art. 338B), GST Council (Art. 279A), and Special Officer for Linguistic Minorities (Art. 350B) are constitutional bodies.",
+    exp_hi: "केंद्रीय सतर्कता आयोग (CVC) एक सांविधिक निकाय है (CVC अधिनियम, 2003), जबकि NCBC (अनु. 338B), GST परिषद (अनु. 279A) और भाषाई अल्पसंख्यक अधिकारी (अनु. 350B) संवैधानिक निकाय हैं।"
+  },
+  {
+    en: "Which Schedule of the Indian Constitution deals with the administration and control of Scheduled Areas and Scheduled Tribes in states OTHER than Assam, Meghalaya, Tripura, and Mizoram?",
+    hi: "भारतीय संविधान की कौन-सी अनुसूची असम, मेघालय, त्रिपुरा और मिजोरम को छोड़कर अन्य राज्यों के अनुसूचित क्षेत्रों और अनुसूचित जनजातियों के प्रशासन व नियंत्रण से संबंधित है?",
+    opts_en: ["(a) Fourth Schedule", "(b) Fifth Schedule", "(c) Sixth Schedule", "(d) Seventh Schedule"],
+    opts_hi: ["(a) चौथी अनुसूची", "(b) पांचवीं अनुसूची", "(c) छठी अनुसूची", "(d) सातवीं अनुसूची"],
+    ans: 1,
+    exp_en: "The Fifth Schedule (Article 244(1)) deals with Scheduled Areas and Tribes in states other than Assam, Meghalaya, Tripura, and Mizoram (which are covered under the Sixth Schedule).",
+    exp_hi: "पांचवीं अनुसूची (अनुच्छेद 244(1)) असम, मेघालय, त्रिपुरा और मिजोरम के अतिरिक्त अन्य राज्यों के अनुसूचित क्षेत्रों और जनजातियों के प्रशासन से संबंधित है।"
+  },
+  {
+    en: "In the Indian Constitution, 'Right to Privacy' was unanimously declared a Fundamental Right under Article 21 in which case?",
+    hi: "भारतीय संविधान में 'निजता के अधिकार' (Right to Privacy) को किस वाद में सर्वसम्मति से अनुच्छेद 21 के तहत मौलिक अधिकार घोषित किया गया?",
+    opts_en: ["(a) Navtej Singh Johar Case (2018)", "(b) Justice K.S. Puttaswamy (Retd.) Case (2017)", "(c) Shayara Bano Case (2017)", "(d) Joseph Shine Case (2018)"],
+    opts_hi: ["(a) नवतेज सिंह जौहर वाद (2018)", "(b) न्यायमूर्ति के.एस. पुट्टास्वामी (सेवानिवृत्त) वाद (2017)", "(c) शायरा बानो वाद (2017)", "(d) जोसेफ शाइन वाद (2018)"],
+    ans: 1,
+    exp_en: "In August 2017, a 9-judge bench in Justice K.S. Puttaswamy (Retd.) vs. Union of India unanimously held Right to Privacy as an intrinsic part of Right to Life and Personal Liberty under Article 21.",
+    exp_hi: "अगस्त 2017 में न्यायमूर्ति के.एस. पुट्टास्वामी (सेवानिवृत्त) बनाम भारत संघ वाद में 9 न्यायाधीशों की पीठ ने निजता के अधिकार को अनुच्छेद 21 के अंतर्गत मौलिक अधिकार माना।"
+  },
+  {
+    en: "Which Constitutional Amendment limited the size of the Council of Ministers to 15% of the total strength of the Lok Sabha?",
+    hi: "किस संविधान संशोधन द्वारा मंत्रिपरिषद के आकार को लोकसभा की कुल सदस्य संख्या के 15% तक सीमित कर दिया गया?",
+    opts_en: ["(a) 86th Amendment Act, 2002", "(b) 89th Amendment Act, 2003", "(c) 91st Amendment Act, 2003", "(d) 97th Amendment Act, 2011"],
+    opts_hi: ["(a) 86वां संशोधन अधिनियम, 2002", "(b) 89वां संशोधन अधिनियम, 2003", "(c) 91वां संशोधन अधिनियम, 2003", "(d) 97वां संशोधन अधिनियम, 2011"],
+    ans: 2,
+    exp_en: "The 91st Amendment Act (2003) inserted Article 75(1A) and Article 164(1A), capping the total number of ministers (including PM/CM) at 15% of the Lower House strength.",
+    exp_hi: "91वें संविधान संशोधन अधिनियम (2003) ने अनुच्छेद 75(1A) और 164(1A) जोड़कर मंत्रिपरिषद की अधिकतम संख्या (प्रधानमंत्री/मुख्यमंत्री सहित) निम्न सदन की कुल संख्या के 15% तक सीमित कर दी।"
+  },
+  {
+    en: "Which Article empowers the Supreme Court to pass any decree or order necessary for doing 'complete justice' in any cause or matter pending before it?",
+    hi: "कौन-सा अनुच्छेद सर्वोच्च न्यायालय को अपने समक्ष लंबित किसी भी मामले में 'पूर्ण न्याय' (Complete Justice) करने के लिए आवश्यक डिक्री या आदेश पारित करने की शक्ति देता है?",
+    opts_en: ["(a) Article 136", "(b) Article 141", "(c) Article 142", "(d) Article 143"],
+    opts_hi: ["(a) अनुच्छेद 136", "(b) अनुच्छेद 141", "(c) अनुच्छेद 142", "(d) अनुच्छेद 143"],
+    ans: 2,
+    exp_en: "Article 142(1) empowers the Supreme Court to pass such decree or make such order as is necessary for doing complete justice in any cause or matter pending before it.",
+    exp_hi: "अनुच्छेद 142(1) सर्वोच्च न्यायालय को अपने समक्ष लंबित किसी भी वाद या मामले में पूर्ण न्याय करने के लिए आवश्यक आदेश या डिक्री पारित करने का अधिकार देता है।"
+  },
+  {
+    en: "Which of the following Directive Principles was NOT added by the 42nd Constitutional Amendment Act, 1976?",
+    hi: "निम्नलिखित में से कौन-सा राज्य के नीति निदेशक तत्व 42वें संविधान संशोधन अधिनियम, 1976 द्वारा नहीं जोड़ा गया था?",
+    opts_en: ["(a) Equal justice and free legal aid (Art. 39A)", "(b) Participation of workers in management of industries (Art. 43A)", "(c) Protection and improvement of environment (Art. 48A)", "(d) Promotion of cooperative societies (Art. 43B)"],
+    opts_hi: ["(a) समान न्याय और निःशुल्क विधिक सहायता (अनु. 39A)", "(b) उद्योगों के प्रबंधन में कर्मकारों की भागीदारी (अनु. 43A)", "(c) पर्यावरण का संरक्षण एवं संवर्धन (अनु. 48A)", "(d) सहकारी समितियों का संवर्धन (अनु. 43B)"],
+    ans: 3,
+    exp_en: "Article 43B (Promotion of cooperative societies) was added by the 97th Constitutional Amendment Act, 2011, whereas Articles 39A, 43A, and 48A were added by the 42nd Amendment (1976).",
+    exp_hi: "अनुच्छेद 43B (सहकारी समितियों का संवर्धन) 97वें संविधान संशोधन अधिनियम, 2011 द्वारा जोड़ा गया था, जबकि अनुच्छेद 39A, 43A और 48A को 42वें संशोधन (1976) द्वारा जोड़ा गया था।"
+  },
+  {
+    en: "Regarding the Comptroller and Auditor General (CAG) of India, which statement is INCORRECT?",
+    hi: "भारत के नियंत्रक एवं महालेखा परीक्षक (CAG) के संबंध में कौन-सा कथन गलत है?",
+    opts_en: ["(a) He holds office for 6 years or up to age 65, whichever is earlier.", "(b) He can be removed in the same manner as a Supreme Court Judge.", "(c) He is eligible for further office under the Government of India after retirement.", "(d) His administrative expenses are charged upon the Consolidated Fund of India."],
+    opts_hi: ["(a) वह 6 वर्ष या 65 वर्ष की आयु तक (जो भी पहले हो) पद धारण करता है।", "(b) उसे सर्वोच्च न्यायालय के न्यायाधीश की भांति हटाया जा सकता है।", "(c) सेवानिवृत्ति के बाद वह भारत सरकार के अधीन किसी अन्य पद का पात्र होता है।", "(d) उसके प्रशासनिक व्यय भारत की संचित निधि पर भारित होते हैं।"],
+    ans: 2,
+    exp_en: "Under Article 148(4), the CAG is NOT eligible for further office either under the Government of India or under the Government of any State after ceasing to hold office.",
+    exp_hi: "अनुच्छेद 148(4) के तहत सेवानिवृत्ति के बाद CAG भारत सरकार या किसी राज्य सरकार के अधीन किसी भी अन्य पद का पात्र नहीं होता है।"
+  },
+  {
+    en: "Which committee recommended the creation of a two-tier Panchayati Raj system (Zila Parishad and Mandal Panchayat) instead of a three-tier system?",
+    hi: "किस समिति ने त्रि-स्तरीय पंचायती राज व्यवस्था के स्थान पर द्वि-स्तरीय व्यवस्था (जिला परिषद और मंडल पंचायत) की सिफारिश की थी?",
+    opts_en: ["(a) Balwant Rai Mehta Committee (1957)", "(b) Ashok Mehta Committee (1977)", "(c) G.V.K. Rao Committee (1985)", "(d) L.M. Singhvi Committee (1986)"],
+    opts_hi: ["(a) बलवंत राय मेहता समिति (1957)", "(b) अशोक मेहता समिति (1977)", "(c) जी.वी.के. राव समिति (1985)", "(d) एल.एम. सिंघवी समिति (1986)"],
+    ans: 1,
+    exp_en: "The Ashok Mehta Committee (1977) recommended replacing the three-tier Panchayati Raj system with a two-tier system consisting of Zila Parishad at the district level and Mandal Panchayat below it.",
+    exp_hi: "अशोक मेहता समिति (1977) ने त्रि-स्तरीय पंचायती राज व्यवस्था के स्थान पर जिला स्तर पर जिला परिषद और उसके नीचे मंडल पंचायत की द्वि-स्तरीय प्रणाली की सिफारिश की थी।"
+  },
+  {
+    en: "A Bill pending in Parliament does NOT lapse on the prorogation of the Houses under which Article?",
+    hi: "किस अनुच्छेद के तहत संसद के सत्रावसान (Prorogation) पर संसद में लंबित विधेयक व्यपगत (Lapse) नहीं होता है?",
+    opts_en: ["(a) Article 105", "(b) Article 107", "(c) Article 111", "(d) Article 112"],
+    opts_hi: ["(a) अनुच्छेद 105", "(b) अनुच्छेद 107", "(c) अनुच्छेद 111", "(d) अनुच्छेद 112"],
+    ans: 1,
+    exp_en: "Under Article 107(3), a Bill pending in Parliament shall not lapse by reason of the prorogation of the Houses.",
+    exp_hi: "अनुच्छेद 107(3) के अनुसार संसद में लंबित कोई विधेयक सदनों के सत्रावसान के कारण व्यपगत (समाप्त) नहीं होता है।"
+  },
+  {
+    en: "Which of the following is a 'Peculiar Feature' of the Parliamentary Committee on Public Accounts (PAC)?",
+    hi: "लोक लेखा समिति (PAC) के संबंध में निम्नलिखित में से कौन-सा कथन सही है?",
+    opts_en: ["(a) It consists of 30 members all from Lok Sabha.", "(b) A Minister can be elected as its member.", "(c) Its Chairman is appointed by the Speaker, conventionally from the Opposition.", "(d) Its term of office is 2 years."],
+    opts_hi: ["(a) इसमें सभी 30 सदस्य लोकसभा से होते हैं।", "(b) कोई मंत्री इसका सदस्य चुना जा सकता है।", "(c) इसके अध्यक्ष की नियुक्ति लोकसभा अध्यक्ष द्वारा परंपरागत रूप से विपक्ष से की जाती है।", "(d) इसका कार्यकाल 2 वर्ष का होता है।"],
+    ans: 2,
+    exp_en: "PAC has 22 members (15 Lok Sabha + 7 Rajya Sabha), a minister cannot be a member, its term is 1 year, and since 1967 its Chairman is appointed by the Speaker from the Opposition.",
+    exp_hi: "लोक लेखा समिति में 22 सदस्य (15 लोकसभा + 7 राज्यसभा) होते हैं, मंत्री इसका सदस्य नहीं बन सकता, कार्यकाल 1 वर्ष होता है, और 1967 से इसका अध्यक्ष विपक्ष से नियुक्त किया जाता है।"
+  },
+  {
+    en: "Which Article of the Constitution provides for the establishment of an Inter-State Council to investigate and discuss subjects of common interest between the Union and States?",
+    hi: "संविधान का कौन-सा अनुच्छेद केंद्र और राज्यों के बीच साझा हित के विषयों की जांच व चर्चा के लिए अंतर-राज्यीय परिषद (Inter-State Council) की स्थापना का प्रावधान करता है?",
+    opts_en: ["(a) Article 262", "(b) Article 263", "(c) Article 280", "(d) Article 312"],
+    opts_hi: ["(a) अनुच्छेद 262", "(b) अनुच्छेद 263", "(c) अनुच्छेद 280", "(d) अनुच्छेद 312"],
+    ans: 1,
+    exp_en: "Article 263 empowers the President to establish an Inter-State Council if at any time it appears that the public interests would be served thereby. It was first set up in 1990 on Sarkaria Commission's recommendation.",
+    exp_hi: "अनुच्छेद 263 राष्ट्रपति को लोकहित में अंतर-राज्यीय परिषद की स्थापना करने की शक्ति देता है। सरकारिया आयोग की सिफारिश पर 1990 में इसकी पहली बार स्थापना की गई।"
   }
 ];
 
-let lang = 'en', mode = 'test', idx = 0, score = 0, userAns = [], timeLeft = 120, timerId;
+let lang = 'en', mode = 'test', idx = 0, userAns = [], timeLeft = 600, timerId;
 
 function setLang(l) {
   lang = l;
@@ -92,7 +264,7 @@ function setLang(l) {
 }
 
 function startQuiz(m) {
-  mode = m; idx = 0; score = 0; userAns = [];
+  mode = m; idx = 0; userAns = new Array(questions.length).fill(null); timeLeft = 600;
   document.getElementById('home-screen').classList.add('hidden');
   document.getElementById('quiz-screen').classList.remove('hidden');
   if (mode === 'test') {
@@ -115,24 +287,43 @@ function renderQ() {
   document.getElementById('q-text').innerText = lang === 'en' ? q.en : q.hi;
   const optsDiv = document.getElementById('options');
   optsDiv.innerHTML = '';
-  document.getElementById('explanation').classList.add('hidden');
+  const expBox = document.getElementById('explanation');
+  expBox.classList.add('hidden');
+
   const opts = lang === 'en' ? q.opts_en : q.opts_hi;
   opts.forEach((o, i) => {
     const btn = document.createElement('button');
     btn.className = 'opt';
     btn.innerText = o;
+    if (userAns[idx] !== null) {
+      if (mode === 'practice') {
+        btn.disabled = true;
+        if (i === q.ans) btn.classList.add('correct');
+        else if (i === userAns[idx]) btn.classList.add('wrong');
+      } else if (i === userAns[idx]) {
+        btn.classList.add('selected');
+      }
+    }
     btn.onclick = () => selectOpt(i, btn);
     optsDiv.appendChild(btn);
   });
-  document.getElementById('next-btn').innerText = idx === questions.length - 1 ? "Submit" : "Next";
+
+  if (mode === 'practice' && userAns[idx] !== null) {
+    expBox.innerText = lang === 'en' ? q.exp_en : q.exp_hi;
+    expBox.classList.remove('hidden');
+  }
+
+  document.getElementById('prev-btn').style.visibility = idx === 0 ? 'hidden' : 'visible';
+  document.getElementById('next-btn').innerText = idx === questions.length - 1 ? "Submit Test" : "Next";
 }
 
 function selectOpt(i, btn) {
   const q = questions[idx];
   const all = document.querySelectorAll('.opt');
+  userAns[idx] = i;
   if (mode === 'practice') {
     all.forEach(b => b.disabled = true);
-    if (i === q.ans) { btn.classList.add('correct'); score++; }
+    if (i === q.ans) btn.classList.add('correct');
     else { btn.classList.add('wrong'); all[q.ans].classList.add('correct'); }
     const exp = document.getElementById('explanation');
     exp.innerText = lang === 'en' ? q.exp_en : q.exp_hi;
@@ -140,12 +331,14 @@ function selectOpt(i, btn) {
   } else {
     all.forEach(b => b.classList.remove('selected'));
     btn.classList.add('selected');
-    userAns[idx] = i;
   }
 }
 
+function prevQuestion() {
+  if (idx > 0) { idx--; renderQ(); }
+}
+
 function nextQuestion() {
-  if (mode === 'test' && userAns[idx] === questions[idx].ans) score++;
   if (idx < questions.length - 1) { idx++; renderQ(); }
   else showResult();
 }
@@ -154,7 +347,45 @@ function showResult() {
   clearInterval(timerId);
   document.getElementById('quiz-screen').classList.add('hidden');
   document.getElementById('result-screen').classList.remove('hidden');
-  document.getElementById('score-text').innerText = `Your Score: ${score} / ${questions.length}`;
+
+  let correct = 0, wrong = 0, unattempted = 0;
+  questions.forEach((q, i) => {
+    if (userAns[i] === null) unattempted++;
+    else if (userAns[i] === q.ans) correct++;
+    else wrong++;
+  });
+
+  document.getElementById('score-summary').innerHTML = `
+    <div style="font-size:20px; font-weight:700; color:#fbbf24; margin-bottom:6px;">Score: ${correct} / ${questions.length}</div>
+    <div style="font-size:13px; color:#cbd5e1;">
+      ✅ Correct: <b>${correct}</b> &nbsp;|&nbsp; ❌ Wrong: <b>${wrong}</b> &nbsp;|&nbsp; ⚪ Skipped: <b>${unattempted}</b><br>
+      <span style="color:#94a3b8; font-size:12px;">(No Negative Marking)</span>
+    </div>
+  `;
+
+  const list = document.getElementById('solutions-list');
+  list.innerHTML = '';
+  questions.forEach((q, i) => {
+    const qTitle = lang === 'en' ? q.en : q.hi;
+    const opts = lang === 'en' ? q.opts_en : q.opts_hi;
+    const exp = lang === 'en' ? q.exp_en : q.exp_hi;
+    const uChoice = userAns[i];
+
+    let statusHtml = '';
+    if (uChoice === null) statusHtml = `<span class="badge-skip">Not Attempted</span>`;
+    else if (uChoice === q.ans) statusHtml = `<span class="badge-ok">Your Answer: ${opts[uChoice]} (Correct)</span>`;
+    else statusHtml = `<span class="badge-no">Your Answer: ${opts[uChoice]} (Wrong)</span>`;
+
+    const div = document.createElement('div');
+    div.className = 'review-box';
+    div.innerHTML = `
+      <div style="font-weight:700; color:#93c5fd; margin-bottom:6px;">Q${i+1}. ${qTitle}</div>
+      <div style="margin-bottom:4px;">${statusHtml}</div>
+      <div style="color:#4ade80; font-weight:600; margin-bottom:6px;">Correct Answer: ${opts[q.ans]}</div>
+      <div class="exp" style="margin-top:6px;"><b>Explanation:</b> ${exp}</div>
+    `;
+    list.appendChild(div);
+  });
 }
 </script>
 </body>
