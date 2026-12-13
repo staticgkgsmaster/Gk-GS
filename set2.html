@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STATIC GK GS MASTER - Static GK Set 2</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background: #f0f4f8; color: #1e293b; padding: 14px; }
+    .container { max-width: 820px; margin: auto; background: #ffffff; border-radius: 12px; box-shadow: 0 4px 18px rgba(0,0,0,0.08); overflow: hidden; }
+    .header { background: linear-gradient(135deg, #0f172a, #1e3a8a); color: #fff; padding: 20px; text-align: center; }
+    .header h1 { font-size: 22px; margin-bottom: 6px; letter-spacing: 0.5px; }
+    .header p { font-size: 14px; color: #cbd5e1; }
+    .tg-link { display: inline-block; margin-top: 8px; background: #0284c7; color: #fff; text-decoration: none; padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 600; }
+    .info-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; background: #e2e8f0; padding: 12px 18px; font-size: 14px; font-weight: 600; position: sticky; top: 0; z-index: 100; border-bottom: 2px solid #cbd5e1; }
+    .timer { background: #dc2626; color: #fff; padding: 5px 12px; border-radius: 6px; font-size: 15px; }
+    .quiz-body { padding: 18px; }
+    .q-card { border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px; margin-bottom: 16px; background: #f8fafc; }
+    .q-title { font-size: 16px; font-weight: 600; margin-bottom: 12px; line-height: 1.5; color: #0f172a; }
+    .options { display: flex; flex-direction: column; gap: 8px; }
+    .option-label { display: flex; align-items: flex-start; gap: 10px; background: #fff; border: 1px solid #cbd5e1; padding: 10px 12px; border-radius: 8px; cursor: pointer; transition: 0.2s; font-size: 15px; }
+    .option-label:hover { background: #eff6ff; border-color: #3b82f6; }
+    .option-label input { margin-top: 4px; accent-color: #1d4ed8; transform: scale(1.1); }
+    .btn-wrap { text-align: center; margin: 22px 0 10px; }
+    .submit-btn { background: #16a34a; color: #fff; border: none; padding: 13px 32px; font-size: 16px; font-weight: 700; border-radius: 8px; cursor: pointer; box-shadow: 0 3px 10px rgba(22,163,74,0.3); }
+    .submit-btn:hover { background: #15803d; }
+    .result-box { display: none; background: #eff6ff; border: 2px solid #2563eb; border-radius: 10px; padding: 18px; margin-bottom: 20px; text-align: center; }
+    .result-box h2 { color: #1e3a8a; margin-bottom: 10px; font-size: 20px; }
+    .stats { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 10px; }
+    .stat-item { background: #fff; padding: 10px 16px; border-radius: 8px; border: 1px solid #bfdbfe; font-weight: 600; font-size: 14px; }
+    .explanation { display: none; margin-top: 12px; padding: 10px 12px; background: #fefce8; border-left: 4px solid #eab308; border-radius: 6px; font-size: 14px; line-height: 1.5; color: #334155; }
+    .correct-opt { background: #dcfce7 !important; border-color: #16a34a !important; font-weight: 600; }
+    .wrong-opt { background: #fee2e2 !important; border-color: #dc2626 !important; }
+    .footer { text-align: center; padding: 14px; background: #0f172a; color: #94a3b8; font-size: 13px; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1>STATIC GK GS MASTER — SET 2</h1>
+    <p>Tough Level Static GK Mock Test (UPPCS / RO-ARO / UPSI / Super TET)</p>
+    <a class="tg-link" href="https://t.me/staticgkgsmaster" target="_blank">Join Telegram: @staticgkgsmaster</a>
+  </div>
+
+  <div class="info-bar">
+    <span>कुल प्रश्न: 25 | पूर्णांक: 25</span>
+    <span>नेगेटिव मार्किंग: 1/4 (-0.25)</span>
+    <span class="timer" id="timer">समय: 12:00</span>
+  </div>
+
+  <div class="quiz-body">
+    <div id="resultBox" class="result-box">
+      <h2>परीक्षा परिणाम (Result)</h2>
+      <div class="stats" id="statsArea"></div>
+      <p style="margin-top:12px; font-size:14px; color:#1e40af; font-weight:600;">नीचे सभी प्रश्नों के सही उत्तर और व्याख्या देखें 👇</p>
+    </div>
+
+    <form id="quizForm"></form>
+
+    <div class="btn-wrap">
+      <button type="button" class="submit-btn" id="submitBtn" onclick="submitQuiz()">Submit Test</button>
+    </div>
+  </div>
+
+  <div class="footer">
+    © STATIC GK GS MASTER | Telegram: https://t.me/staticgkgsmaster
+  </div>
+</div>
+
+<script>
+  const questions = [
+    {
+      q: "1. 'कलरीपायट्टु' (Kalaripayattu) मार्शल आर्ट के संदर्भ में निम्नलिखित में से कौन-सा कथन सही नहीं है?",
+      options: [
+        "इसकी उत्पत्ति केरल में हुई मानी जाती है।",
+        "इसका उल्लेख संगम साहित्य में मिलता है।",
+        "इसमें 'मेयपयट्टु' (शारीरिक व्यायाम) और 'कोलथारी' (लकड़ी के हथियारों का उपयोग) शामिल हैं।",
+        "यह मुख्य रूप से मिजोरम की लुशाई जनजाति द्वारा किया जाने वाला युद्ध नृत्य है।"
+      ],
+      ans: 3,
+      exp: "कलरीपायट्टु केरल की प्राचीनतम मार्शल आर्ट है। मिजोरम की लुशाई जनजाति से संबंधित युद्ध नृत्य 'सरलामकाई' (Sarlamkai) है।"
+    },
+    {
+      q: "2. भारत के निम्नलिखित किस शास्त्रीय नृत्य को 'एकाहार्य' (Ekaharya) के नाम से भी जाना जाता है, जिसमें एक ही नर्तक कई भूमिकाएँ निभाता है?",
+      options: ["कुचिपुड़ी", "भरतनाट्यम", "मोहिनीअट्टम", "कथकली"],
+      ans: 1,
+      exp: "भरतनाट्यम (तमिलनाडु) को एकाहार्य कहा जाता है क्योंकि इसमें एकल कलाकार एक ही प्रस्तुति में कई पात्रों का अभिनय करता है।"
+    },
+    {
+      q: "3. 'नामदफा राष्ट्रीय उद्यान' (Namdapha National Park) किन दो पर्वत श्रृंखलाओं के बीच स्थित है?",
+      options: [
+        "मिश्मी पहाड़ियाँ और पटकाई बूम",
+        "गारो और खासी पहाड़ियाँ",
+        "मिकिर और रेंगमा पहाड़ियाँ",
+        "लुशाई और नागा पहाड़ियाँ"
+      ],
+      ans: 0,
+      exp: "अरुणाचल प्रदेश में स्थित नामदफा राष्ट्रीय उद्यान उत्तर में मिश्मी पहाड़ियों और दक्षिण-पूर्व में पटकाई बूम श्रृंखला के बीच स्थित है।"
+    },
+    {
+      q: "4. निम्नलिखित में से कौन-सा युग्म (बांध - नदी) सही सुमेलित नहीं है?",
+      options: [
+        "अलमाटी बांध — कृष्णा नदी",
+        "इडुक्की बांध — पेरियार नदी",
+        "मेट्टूर बांध — कावेरी नदी",
+        "उकाई बांध — नर्मदा नदी"
+      ],
+      ans: 3,
+      exp: "उकाई बांध गुजरात में ताप्ती नदी पर स्थित है, न कि नर्मदा नदी पर।"
+    },
+    {
+      q: "5. 'बनी-ठनी' (Bani-Thani) चित्रकला शैली किस राजस्थानी स्कूल से संबंधित है?",
+      options: ["बूंदी शैली", "किशनगढ़ शैली", "मेवाड़ शैली", "मारवाड़ शैली"],
+      ans: 1,
+      exp: "बनी-ठनी चित्रकला किशनगढ़ शैली (अजमेर) से संबंधित है, जिसे निहालचंद ने चित्रित किया था। इसे 'भारत की मोनालिसा' भी कहा जाता है।"
+    },
+    {
+      q: "6. निम्नलिखित में से किस भारतीय राज्य की सीमा बांग्लादेश के साथ-साथ म्यांमार से भी लगती है?",
+      options: ["त्रिपुरा", "मणिपुर", "मिजोरम", "नागालैंड"],
+      ans: 2,
+      exp: "मिजोरम की पश्चिमी सीमा बांग्लादेश से और पूर्वी/दक्षिणी सीमा म्यांमार से लगती है।"
+    },
+    {
+      q: "7. 'सत्रिया' (Sattriya) नृत्य को किस वर्ष संगीत नाटक अकादमी द्वारा शास्त्रीय नृत्य का दर्जा दिया गया था?",
+      options: ["1995", "2000", "2004", "1998"],
+      ans: 1,
+      exp: "असम के वैष्णव संत श्रीमंत शंकरदेव द्वारा 15वीं शताब्दी में शुरू किए गए सत्रिया नृत्य को वर्ष 2000 में शास्त्रीय नृत्य का दर्जा मिला।"
+    },
+    {
+      q: "8. 'बेतला राष्ट्रीय उद्यान' (Betla National Park) भारत के किस राज्य में स्थित है?",
+      options: ["छत्तीसगढ़", "ओडिशा", "झारखंड", "मध्य प्रदेश"],
+      ans: 2,
+      exp: "बेतला राष्ट्रीय उद्यान झारखंड के पलामू/लातेहार जिले में छोटा नागपुर पठार पर स्थित है।"
+    },
+    {
+      q: "9. भारत में 'ब्लू माउंटेन' (Blue Mountain) के नाम से किसे जाना जाता है?",
+      options: ["फौंगपुई चोटी (Phawngpui)", "गुरु शिखर", "धूपगढ़", "डोडाबेट्टा"],
+      ans: 0,
+      exp: "मिजोरम की सबसे ऊँची पर्वत चोटी फौंगपुई (Phawngpui) को 'ब्लू माउंटेन' कहा जाता है।"
+    },
+    {
+      q: "10. 'थांग-टा' (Thang-Ta) किस राज्य की पारंपरिक मार्शल आर्ट है?",
+      options: ["सिक्किम", "मणिपुर", "अरुणाचल प्रदेश", "नागालैंड"],
+      ans: 1,
+      exp: "थांग-टा मणिपुर के मैतेई समुदाय की पारंपरिक मार्शल आर्ट है, जिसमें 'थांग' का अर्थ तलवार और 'टा' का अर्थ भाला होता है।"
+    },
+    {
+      q: "11. निम्नलिखित में से कौन-सा दर्रा (Pass) सिक्किम को तिब्बत की चुम्बी घाटी से जोड़ता है?",
+      options: ["बोमडिला दर्रा", "नाथू ला दर्रा", "शिपकी ला दर्रा", "नीति दर्रा"],
+      ans: 1,
+      exp: "नाथू ला और जेलेप ला दर्रे सिक्किम को तिब्बत (चीन) की चुम्बी घाटी से जोड़ते हैं।"
+    },
+    {
+      q: "12. 'काला घोड़ा कला महोत्सव' (Kala Ghoda Arts Festival) प्रतिवर्ष किस शहर में आयोजित किया जाता है?",
+      options: ["जयपुर", "मुंबई", "कोलकाता", "हैदराबाद"],
+      ans: 1,
+      exp: "यह महोत्सव प्रतिवर्ष फरवरी महीने में दक्षिण मुंबई के काला घोड़ा क्षेत्र में आयोजित किया जाता है।"
+    },
+    {
+      q: "13. निम्नलिखित में से कौन-सी नदी 'मकर रेखा' (Tropic of Capricorn) को दो बार काटती है?",
+      options: ["कांगो नदी", "लिम्पोपो नदी", "माही नदी", "ज़ाम्बेजी नदी"],
+      ans: 1,
+      exp: "अफ्रीका की लिम्पोपो नदी मकर रेखा को दो बार काटती है। (कांगो नदी भूमध्य रेखा को और माही नदी कर्क रेखा को दो बार काटती है)।"
+    },
+    {
+      q: "14. 'रुद्रवीणा' (Rudra Veena) वाद्ययंत्र से जुड़े प्रसिद्ध उस्ताद कौन हैं?",
+      options: [
+        "उस्ताद असद अली खान",
+        "पंडित शिवकुमार शर्मा",
+        "उस्ताद बिस्मिल्लाह खान",
+        "पंडित हरिप्रसाद चौरसिया"
+      ],
+      ans: 0,
+      exp: "उस्ताद असद अली खान और उस्ताद ज़िया मोहिउद्दीन डागर रुद्रवीणा के महान वादक रहे हैं।"
+    },
+    {
+      q: "15. 'रानी की वाव' (Rani ki Vav), जो यूनेस्को विश्व धरोहर स्थल है, किस नदी के तट पर स्थित है?",
+      options: ["साबरमती", "सरस्वती", "माही", "ताप्ती"],
+      ans: 1,
+      exp: "गुजरात के पाटन में स्थित रानी की वाव सरस्वती नदी के तट पर सोलंकी वंश की रानी उदयमती द्वारा बनवाई गई थी।"
+    },
+    {
+      q: "16. भारत के किस राज्य में 'हॉर्नबिल महोत्सव' (Hornbill Festival) मनाया जाता है, जिसे 'त्योहारों का त्योहार' भी कहा जाता है?",
+      options: ["मेघालय", "नागालैंड", "अरुणाचल प्रदेश", "मणिपुर"],
+      ans: 1,
+      exp: "नागालैंड में प्रतिवर्ष 1 से 10 दिसंबर तक किसामा हेरिटेज विलेज में हॉर्नबिल महोत्सव मनाया जाता है।"
+    },
+    {
+      q: "17. निम्नलिखित में से कौन-सा सबसे गहरा स्थलरुद्ध (Landlocked) और सुरक्षित बंदरगाह है?",
+      options: [
+        "विशाखापत्तनम बंदरगाह",
+        "पारादीप बंदरगाह",
+        "कांडला बंदरगाह",
+        "तूतीकोरिन बंदरगाह"
+      ],
+      ans: 0,
+      exp: "आंध्र प्रदेश का विशाखापत्तनम बंदरगाह डॉल्फिन नोज़ पहाड़ी के कारण सुरक्षित और भारत का सबसे गहरा स्थलरुद्ध बंदरगाह है।"
+    },
+    {
+      q: "18. 'अंतरराष्ट्रीय चावल अनुसंधान संस्थान' (IRRI) का मुख्यालय कहाँ स्थित है?",
+      options: [
+        "रोम (इटली)",
+        "लॉस बानोस (फिलीपींस)",
+        "नैरोबी (केन्या)",
+        "कटक (भारत)"
+      ],
+      ans: 1,
+      exp: "अंतरराष्ट्रीय चावल अनुसंधान संस्थान (IRRI) फिलीपींस के लॉस बानोस में स्थित है, जबकि भारत का राष्ट्रीय चावल अनुसंधान संस्थान कटक (ओडिशा) में है।"
+    },
+    {
+      q: "19. 'पंडवानी' (Pandavani) किस राज्य की प्रमुख लोक गायन शैली है, जिसमें महाभारत की कथाएँ सुनाई जाती हैं?",
+      options: ["मध्य प्रदेश", "छत्तीसगढ़", "झारखंड", "ओडिशा"],
+      ans: 1,
+      exp: "पंडवानी छत्तीसगढ़ की पारंपरिक लोक गायन शैली है, जिसकी सबसे प्रसिद्ध कलाकार तीजन बाई हैं।"
+    },
+    {
+      q: "20. 'केबुल लामजाओ राष्ट्रीय उद्यान' (Keibul Lamjao National Park) किस झील का एक अभिन्न हिस्सा है?",
+      options: ["चिल्का झील", "लोकटक झील", "वुलर झील", "कोलेरू झील"],
+      ans: 1,
+      exp: "मणिपुर की लोकटक झील में स्थित केबुल लामजाओ दुनिया का एकमात्र तैरता हुआ राष्ट्रीय उद्यान है, जो 'संगाई हिरण' के लिए प्रसिद्ध है।"
+    },
+    {
+      q: "21. 'टोंस' (Tons) किस प्रमुख नदी की सबसे बड़ी सहायक नदी है?",
+      options: ["गंगा", "यमुना", "गोदावरी", "ब्रह्मपुत्र"],
+      ans: 1,
+      exp: "टोंस नदी उत्तराखंड के गढ़वाल क्षेत्र से निकलती है और कालसी के पास यमुना में मिलती है; यह यमुना की सबसे बड़ी सहायक नदी है।"
+    },
+    {
+      q: "22. निम्नलिखित में से किस राज्य में 'पक्के पागा हॉर्नबिल महोत्सव' (Pakhui Paga Hornbill Festival) राज्य उत्सव के रूप में मनाया जाता है?",
+      options: ["नागालैंड", "अरुणाचल प्रदेश", "असम", "त्रिपुरा"],
+      ans: 1,
+      exp: "ध्यान दें—'हॉर्नबिल महोत्सव' नागालैंड में मनाया जाता है, जबकि 'पक्के पागा हॉर्नबिल महोत्सव' अरुणाचल प्रदेश का राज्य उत्सव है।"
+    },
+    {
+      q: "23. 'कलमकारी' (Kalamkari) चित्रकला शैली मुख्य रूप से किस राज्य से संबंधित है?",
+      options: ["आंध्र प्रदेश", "बिहार", "महाराष्ट्र", "पश्चिम बंगाल"],
+      ans: 0,
+      exp: "कलमकारी आंध्र प्रदेश (विशेषकर श्रीकालहस्ती और मछलीपट्टनम) की पारंपरिक हस्तनिर्मित सूती वस्त्र चित्रकला है।"
+    },
+    {
+      q: "24. 'सलीम अली पक्षी अभयारण्य' (Salim Ali Bird Sanctuary) किस राज्य में स्थित है?",
+      options: ["जम्मू-कश्मीर", "गोवा", "राजस्थान", "केरल"],
+      ans: 1,
+      exp: "सलीम अली पक्षी अभयारण्य गोवा के चोराओ द्वीप (मांडोवी नदी) पर स्थित है। (जबकि सलीम अली राष्ट्रीय उद्यान श्रीनगर, जम्मू-कश्मीर में है)।"
+    },
+    {
+      q: "25. 'ग्रेट हिमालयन नेशनल पार्क' (Great Himalayan National Park) को किस वर्ष यूनेस्को विश्व धरोहर स्थल में शामिल किया गया था?",
+      options: ["2012", "2014", "2016", "2018"],
+      ans: 1,
+      exp: "हिमाचल प्रदेश के कुल्लू क्षेत्र में स्थित ग्रेट हिमालयन नेशनल पार्क को वर्ष 2014 में यूनेस्को विश्व धरोहर का दर्जा मिला था।"
+    }
+  ];
+
+  const quizForm = document.getElementById("quizForm");
+  const optionLetters = ["A", "B", "C", "D"];
+
+  questions.forEach((item, index) => {
+    const card = document.createElement("div");
+    card.className = "q-card";
+    card.id = `card-${index}`;
+
+    let optsHtml = "";
+    item.options.forEach((opt, optIdx) => {
+      optsHtml += `
+        <label class="option-label" id="lbl-${index}-${optIdx}">
+          <input type="radio" name="q${index}" value="${optIdx}" />
+          <span><strong>${optionLetters[optIdx]})</strong> ${opt}</span>
+        </label>
+      `;
+    });
+
+    card.innerHTML = `
+      <div class="q-title">${item.q}</div>
+      <div class="options">${optsHtml}</div>
+      <div class="explanation" id="exp-${index}">
+        <strong>सही उत्तर: ${optionLetters[item.ans]}</strong><br/>
+        <strong>व्याख्या:</strong> ${item.exp}
+      </div>
+    `;
+    quizForm.appendChild(card);
+  });
+
+  let timeLeft = 12 * 60;
+  let isSubmitted = false;
+  const timerEl = document.getElementById("timer");
+
+  const countdown = setInterval(() => {
+    if (isSubmitted) {
+      clearInterval(countdown);
+      return;
+    }
+    const mins = Math.floor(timeLeft / 60);
+    const secs = timeLeft % 60;
+    timerEl.textContent = `समय: ${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+
+    if (timeLeft <= 0) {
+      clearInterval(countdown);
+      submitQuiz();
+    }
+    timeLeft--;
+  }, 1000);
+
+  function submitQuiz() {
+    if (isSubmitted) return;
+    isSubmitted = true;
+    clearInterval(countdown);
+
+    let correct = 0;
+    let wrong = 0;
+    let unattempted = 0;
+
+    questions.forEach((item, index) => {
+      const selected = document.querySelector(`input[name="q${index}"]:checked`);
+      const allInputs = document.querySelectorAll(`input[name="q${index}"]`);
+      allInputs.forEach(inp => inp.disabled = true);
+
+      const correctLabel = document.getElementById(`lbl-${index}-${item.ans}`);
+      correctLabel.classList.add("correct-opt");
+
+      if (!selected) {
+        unattempted++;
+      } else {
+        const userAns = parseInt(selected.value, 10);
+        if (userAns === item.ans) {
+          correct++;
+        } else {
+          wrong++;
+          const wrongLabel = document.getElementById(`lbl-${index}-${userAns}`);
+          wrongLabel.classList.add("wrong-opt");
+        }
+      }
+
+      document.getElementById(`exp-${index}`).style.display = "block";
+    });
+
+    const negativeMarks = wrong * 0.25;
+    const finalScore = (correct - negativeMarks).toFixed(2);
+
+    const statsArea = document.getElementById("statsArea");
+    statsArea.innerHTML = `
+      <div class="stat-item" style="color:#15803d;">सही उत्तर: ${correct}</div>
+      <div class="stat-item" style="color:#dc2626;">गलत उत्तर: ${wrong}</div>
+      <div class="stat-item" style="color:#475569;">छोड़े गए: ${unattempted}</div>
+      <div class="stat-item" style="color:#1d4ed8; font-size:16px;">अंतिम स्कोर: ${finalScore} / 25</div>
+    `;
+
+    document.getElementById("resultBox").style.display = "block";
+    document.getElementById("submitBtn").style.display = "none";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+</script>
+
+</body>
+</html>
