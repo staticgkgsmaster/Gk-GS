@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STATIC GK GS MASTER - UPSI UP Special Mock Test</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background: #f0f4f8; color: #1e293b; padding: 14px; }
+    .container { max-width: 820px; margin: auto; background: #ffffff; border-radius: 12px; box-shadow: 0 4px 18px rgba(0,0,0,0.08); overflow: hidden; }
+    .header { background: linear-gradient(135deg, #0f172a, #1e3a8a); color: #fff; padding: 20px; text-align: center; }
+    .header h1 { font-size: 22px; margin-bottom: 6px; letter-spacing: 0.5px; }
+    .header p { font-size: 14px; color: #cbd5e1; }
+    .tg-link { display: inline-block; margin-top: 8px; background: #0284c7; color: #fff; text-decoration: none; padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 600; }
+    .info-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; background: #e2e8f0; padding: 12px 18px; font-size: 14px; font-weight: 600; position: sticky; top: 0; z-index: 100; border-bottom: 2px solid #cbd5e1; }
+    .timer { background: #dc2626; color: #fff; padding: 5px 12px; border-radius: 6px; font-size: 15px; }
+    .quiz-body { padding: 18px; }
+    .q-card { border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px; margin-bottom: 16px; background: #f8fafc; }
+    .q-title { font-size: 16px; font-weight: 600; margin-bottom: 12px; line-height: 1.5; color: #0f172a; }
+    .options { display: flex; flex-direction: column; gap: 8px; }
+    .option-label { display: flex; align-items: flex-start; gap: 10px; background: #fff; border: 1px solid #cbd5e1; padding: 10px 12px; border-radius: 8px; cursor: pointer; transition: 0.2s; font-size: 15px; }
+    .option-label:hover { background: #eff6ff; border-color: #3b82f6; }
+    .option-label input { margin-top: 4px; accent-color: #1d4ed8; transform: scale(1.1); }
+    .btn-wrap { text-align: center; margin: 22px 0 10px; }
+    .submit-btn { background: #16a34a; color: #fff; border: none; padding: 13px 32px; font-size: 16px; font-weight: 700; border-radius: 8px; cursor: pointer; box-shadow: 0 3px 10px rgba(22,163,74,0.3); }
+    .submit-btn:hover { background: #15803d; }
+    .result-box { display: none; background: #eff6ff; border: 2px solid #2563eb; border-radius: 10px; padding: 18px; margin-bottom: 20px; text-align: center; }
+    .result-box h2 { color: #1e3a8a; margin-bottom: 10px; font-size: 20px; }
+    .stats { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 10px; }
+    .stat-item { background: #fff; padding: 10px 16px; border-radius: 8px; border: 1px solid #bfdbfe; font-weight: 600; font-size: 14px; }
+    .explanation { display: none; margin-top: 12px; padding: 10px 12px; background: #fefce8; border-left: 4px solid #eab308; border-radius: 6px; font-size: 14px; line-height: 1.5; color: #334155; }
+    .correct-opt { background: #dcfce7 !important; border-color: #16a34a !important; font-weight: 600; }
+    .wrong-opt { background: #fee2e2 !important; border-color: #dc2626 !important; }
+    .footer { text-align: center; padding: 14px; background: #0f172a; color: #94a3b8; font-size: 13px; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1>STATIC GK GS MASTER — UP SPECIAL (UPSI LEVEL)</h1>
+    <p>उत्तर प्रदेश विशेष लाइव मॉक टेस्ट (UPSI / UPPCS / RO-ARO / UPSSSC)</p>
+    <a class="tg-link" href="https://t.me/staticgkgsmaster" target="_blank">Join Telegram: @staticgkgsmaster</a>
+  </div>
+
+  <div class="info-bar">
+    <span>कुल प्रश्न: 25 | पूर्णांक: 25</span>
+    <span>नेगेटिव मार्किंग: 1/4 (-0.25)</span>
+    <span class="timer" id="timer">समय: 12:00</span>
+  </div>
+
+  <div class="quiz-body">
+    <div id="resultBox" class="result-box">
+      <h2>परीक्षा परिणाम (Result)</h2>
+      <div class="stats" id="statsArea"></div>
+      <p style="margin-top:12px; font-size:14px; color:#1e40af; font-weight:600;">नीचे सभी प्रश्नों के सही उत्तर और व्याख्या देखें 👇</p>
+    </div>
+
+    <form id="quizForm"></form>
+
+    <div class="btn-wrap">
+      <button type="button" class="submit-btn" id="submitBtn" onclick="submitQuiz()">Submit Test</button>
+    </div>
+  </div>
+
+  <div class="footer">
+    © STATIC GK GS MASTER | Telegram: https://t.me/staticgkgsmaster
+  </div>
+</div>
+
+<script>
+  const questions = [
+    {
+      q: "1. उत्तर प्रदेश के निम्नलिखित किस जिले की सीमा सर्वाधिक राज्यों (4 राज्यों) को स्पर्श करती है?",
+      options: ["सहारनपुर", "सोनभद्र", "ललितपुर", "महराजगंज"],
+      ans: 1,
+      exp: "सोनभद्र देश का एकमात्र जिला है जिसकी सीमा 4 राज्यों—मध्य प्रदेश, छत्तीसगढ़, झारखंड और बिहार को स्पर्श करती है।"
+    },
+    {
+      q: "2. वर्ष 1857 की क्रांति के दौरान बरेली में विद्रोह का नेतृत्व किसने किया था?",
+      options: ["लियाकत अली", "खान बहादुर खान", "मौलवी अहमदुल्लाह", "बेगम हजरत महल"],
+      ans: 1,
+      exp: "बरेली (रुहेलखंड) में 1857 के विद्रोह का नेतृत्व खान बहादुर खान ने किया था, जिन्हें ब्रिटिश शासन ने बाद में फांसी दे दी थी।"
+    },
+    {
+      q: "3. 'एक जनपद एक उत्पाद' (ODOP) योजना के अंतर्गत 'काला नमक चावल' (Kalanamak Rice) किस जिले का प्रमुख उत्पाद है?",
+      options: ["गोरखपुर", "सिद्धार्थनगर", "बस्ती", "चंदौली"],
+      ans: 1,
+      exp: "सिद्धार्थनगर का 'काला नमक चावल' ODOP के तहत प्रसिद्ध है, जिसे 'बुद्ध का महाप्रसाद' भी कहा जाता है।"
+    },
+    {
+      q: "4. उत्तर प्रदेश में 'केंद्रीय बकरी अनुसंधान संस्थान' (CIRG) कहाँ स्थित है?",
+      options: ["इज्जतनगर (बरेली)", "मखदूम (मथुरा)", "हस्तिनापुर (मेरठ)", "सरधना (मेरठ)"],
+      ans: 1,
+      exp: "केंद्रीय बकरी अनुसंधान संस्थान (CIRG) मथुरा के मखदूम में स्थित है, जबकि भारतीय पशु चिकित्सा अनुसंधान संस्थान (IVRI) इज्जतनगर, बरेली में है।"
+    },
+    {
+      q: "5. निम्नलिखित में से कौन-सा पक्षी विहार / रामसर स्थल सही सुमेलित नहीं है?",
+      options: [
+        "नवाबगंज पक्षी विहार — उन्नाव",
+        "समसपुर पक्षी विहार — रायबरेली",
+        "पार्वती अरगा पक्षी विहार — गोंडा",
+        "बखीरा वन्यजीव अभयारण्य — सिद्धार्थनगर"
+      ],
+      ans: 3,
+      exp: "बखीरा वन्यजीव अभयारण्य उत्तर प्रदेश के संत कबीर नगर जिले में स्थित है, न कि सिद्धार्थनगर में।"
+    },
+    {
+      q: "6. 'सुलहकुल उत्सव' (Sulh-e-Kul Festival), जो हिंदू-मुस्लिम एकता का प्रतीक है, उत्तर प्रदेश के किस शहर में आयोजित किया जाता है?",
+      options: ["लखनऊ", "आगरा", "वाराणसी", "अयोध्या"],
+      ans: 1,
+      exp: "मुगल बादशाह अकबर द्वारा शुरू किया गया सुलहकुल उत्सव प्रतिवर्ष आगरा में मनाया जाता है।"
+    },
+    {
+      q: "7. उत्तर प्रदेश पुलिस के ध्वज (Flag) में किन दो रंगों का प्रयोग किया गया है?",
+      options: ["लाल और हरा", "लाल और नीला", "नीला और पीला", "नारंगी और नीला"],
+      ans: 1,
+      exp: "उत्तर प्रदेश पुलिस के ध्वज में ऊपर लाल और नीचे नीला रंग होता है। इसे 23 नवंबर 1952 को प्रथम प्रधानमंत्री पं. जवाहरलाल नेहरू द्वारा प्रदान किया गया था।"
+    },
+    {
+      q: "8. निम्नलिखित में से कौन-सी जनजाति उत्तर प्रदेश के सोनभद्र जिले में निवास नहीं करती है?",
+      options: ["पहरिया", "बैगा", "अगरिया", "थारू"],
+      ans: 3,
+      exp: "थारू जनजाति मुख्य रूप से उत्तर प्रदेश के तराई क्षेत्र (महाराजगंज, सिद्धार्थनगर, श्रावस्ती, बहराइच, लखीमपुर खीरी) में निवास करती है।"
+    },
+    {
+      q: "9. 'गोविंद वल्लभ पंत सागर' (रिहंद बांध जलाशय) उत्तर प्रदेश के किस जिले में स्थित है?",
+      options: ["मिर्जापुर", "सोनभद्र", "ललितपुर", "झांसी"],
+      ans: 1,
+      exp: "रिहंद नदी पर निर्मित गोविंद वल्लभ पंत सागर सोनभद्र जिले (पिपरी) में स्थित भारत की सबसे बड़ी कृत्रिम झील है।"
+    },
+    {
+      q: "10. उत्तर प्रदेश का कौन-सा जिला 'यूरेनियम' (Uranium) के सीमित भंडार के लिए जाना जाता है?",
+      options: ["बांदा", "ललितपुर", "हमीरपुर", "सोनभद्र"],
+      ans: 1,
+      exp: "ललितपुर जिले में यूरेनियम और रॉक फॉस्फेट के सीमित भंडार पाए जाते हैं। ललितपुर तीन ओर से मध्य प्रदेश से घिरा हुआ है।"
+    },
+    {
+      q: "11. 'हिंदुस्तान रिपब्लिकन एसोसिएशन' (HRA) की स्थापना अक्टूबर 1924 में उत्तर प्रदेश के किस शहर में हुई थी?",
+      options: ["इलाहाबाद (प्रयागराज)", "कानपुर", "लखनऊ", "काकोरी"],
+      ans: 1,
+      exp: "शचींद्रनाथ सान्याल, राम प्रसाद बिस्मिल और योगेश चंद्र चटर्जी ने अक्टूबर 1924 में कानपुर में HRA की स्थापना की थी।"
+    },
+    {
+      q: "12. उत्तर प्रदेश में 'कत्था उद्योग' (Kattha Industry) का प्रमुख केंद्र कौन-सा जिला है?",
+      options: ["बरेली", "सहारनपुर", "कानपुर", "गोरखपुर"],
+      ans: 0,
+      exp: "खैर वृक्ष की लकड़ी से बनने वाले कत्थे के उद्योग के लिए बरेली प्रसिद्ध है।"
+    },
+    {
+      q: "13. 'रानी लक्ष्मीबाई केंद्रीय कृषि विश्वविद्यालय' उत्तर प्रदेश के किस जिले में स्थित है?",
+      options: ["ललितपुर", "झांसी", "बांदा", "कानपुर"],
+      ans: 1,
+      exp: "रानी लक्ष्मीबाई केंद्रीय कृषि विश्वविद्यालय झांसी में स्थित है (स्थापना: 2014)।"
+    },
+    {
+      q: "14. निम्नलिखित में से कौन-सा लोक नृत्य उत्तर प्रदेश के बुंदेलखंड क्षेत्र से संबंधित नहीं है?",
+      options: ["ख्याल नृत्य", "पाई डंडा नृत्य", "रास नृत्य", "राई नृत्य"],
+      ans: 2,
+      exp: "रास नृत्य ब्रज क्षेत्र (मथुरा-वृंदावन) का प्रमुख लोक नृत्य है, जबकि ख्याल, पाई डंडा और राई बुंदेलखंड के लोक नृत्य हैं।"
+    },
+    {
+      q: "15. उत्तर प्रदेश की किस नदी को 'काली नदी' या 'महाकाली' के नाम से भी जाना जाता है?",
+      options: ["घाघरा", "शारदा", "राप्ती", "गोमती"],
+      ans: 1,
+      exp: "उत्तराखंड के मिलाम हिमनद से निकलने वाली शारदा नदी को प्रारंभ में काली या महाकाली कहा जाता है, जो पीलीभीत से उत्तर प्रदेश में प्रवेश करती है।"
+    },
+    {
+      q: "16. 'सैयद सालार मेला' प्रतिवर्ष उत्तर प्रदेश के किस जिले में आयोजित किया जाता है?",
+      options: ["बाराबंकी", "बहराइच", "फतेहपुर सीकरी", "अंबेडकर नगर"],
+      ans: 1,
+      exp: "सैयद सालार मसूद गाजी की दरगाह पर प्रतिवर्ष बहराइच में सैयद सालार मेला लगता है (जबकि देवा शरीफ मेला बाराबंकी में लगता है)।"
+    },
+    {
+      q: "17. उत्तर प्रदेश में 'नाइट सफारी पार्क' (Night Safari Park) की स्थापना कहाँ की गई है?",
+      options: ["लखनऊ", "ग्रेटर नोएडा", "इटावा", "कानपुर"],
+      ans: 1,
+      exp: "देश का पहला नाइट सफारी पार्क ग्रेटर नोएडा में स्थापित किया गया है, जबकि बब्बर शेर प्रजनन केंद्र एवं लायन सफारी इटावा में है।"
+    },
+    {
+      q: "18. 'राष्ट्रीय चंबल अभयारण्य' (National Chambal Sanctuary) किन तीन राज्यों का संयुक्त संरक्षण क्षेत्र है?",
+      options: [
+        "उत्तर प्रदेश, मध्य प्रदेश और राजस्थान",
+        "उत्तर प्रदेश, मध्य प्रदेश और छत्तीसगढ़",
+        "उत्तर प्रदेश, बिहार और झारखंड",
+        "उत्तर प्रदेश, उत्तराखंड और हरियाणा"
+      ],
+      ans: 0,
+      exp: "राष्ट्रीय चंबल अभयारण्य उत्तर प्रदेश (आगरा व इटावा), मध्य प्रदेश और राजस्थान की सीमा पर घड़ियाल और डॉल्फिन के संरक्षण हेतु स्थापित है।"
+    },
+    {
+      q: "19. 'कंपिल' (Kampil), जो प्राचीन काल में दक्षिण पांचाल की राजधानी थी, वर्तमान उत्तर प्रदेश के किस जिले में स्थित है?",
+      options: ["कन्नौज", "फर्रुखाबाद", "एटा", "बदायूं"],
+      ans: 1,
+      exp: "कंपिल (कांपिल्य) वर्तमान फर्रुखाबाद जिले में गंगा नदी के तट पर स्थित है। यह जैन तीर्थंकर विमलनाथ की जन्मस्थली और द्रौपदी का स्वयंवर स्थल भी माना जाता है।"
+    },
+    {
+      q: "20. उत्तर प्रदेश में 'केंद्रीय उपोष्ण बागवानी संस्थान' (CISH) कहाँ स्थित है?",
+      options: ["वाराणसी", "लखनऊ", "सहारनपुर", "प्रयागराज"],
+      ans: 1,
+      exp: "केंद्रीय उपोष्ण बागवानी संस्थान (Central Institute for Subtropical Horticulture) लखनऊ (रहमानखेड़ा) में स्थित है।"
+    },
+    {
+      q: "21. 'माताटीला बांध' किस नदी पर निर्मित है?",
+      options: ["केन नदी", "बेतवा नदी", "सोन नदी", "रिहंद नदी"],
+      ans: 1,
+      exp: "माताटीला बांध (ललितपुर) बेतवा नदी पर उत्तर प्रदेश और मध्य प्रदेश की संयुक्त परियोजना है।"
+    },
+    {
+      q: "22. उत्तर प्रदेश का एकमात्र 'शास्त्रीय नृत्य' (Classical Dance) कौन-सा है?",
+      options: ["कथकली", "कथक", "चरकुला", "नौटंकी"],
+      ans: 1,
+      exp: "कथक उत्तर प्रदेश का एकमात्र शास्त्रीय नृत्य है, जिसका प्रमुख केंद्र लखनऊ और वाराणसी घराना रहा है।"
+    },
+    {
+      q: "23. 'कजरी' (Kajri) लोकगीत मुख्य रूप से उत्तर प्रदेश के किस क्षेत्र में गाया जाता है?",
+      options: ["ब्रज क्षेत्र", "मिर्जापुर-वाराणसी क्षेत्र", "बुंदेलखंड क्षेत्र", "रुहेलखंड क्षेत्र"],
+      ans: 1,
+      exp: "वर्षा ऋतु में गाया जाने वाला कजरी लोकगीत मिर्जापुर और वाराणसी क्षेत्र में विशेष रूप से प्रसिद्ध है।"
+    },
+    {
+      q: "24. उत्तर प्रदेश में 'डॉ. भीमराव अंबेडकर पुलिस अकादमी' कहाँ स्थित है?",
+      options: ["लखनऊ", "मुरादाबाद", "सीतापुर", "मेरठ"],
+      ans: 1,
+      exp: "डॉ. भीमराव अंबेडकर पुलिस अकादमी मुरादाबाद में स्थित है, जहाँ पुलिस उपाधीक्षकों (DSP) और उपनिरीक्षकों (SI) को प्रशिक्षण दिया जाता है।"
+    },
+    {
+      q: "25. उत्तर प्रदेश की किस झील को 'रामसर आर्द्रभूमि स्थल' (Ramsar Site) के रूप में नामित किया गया है, जो आगरा में स्थित है?",
+      options: ["सूर सरोवर (कीठम झील)", "फुलहर झील", "मोती झील", "राजा का बांध"],
+      ans: 0,
+      exp: "आगरा स्थित सूर सरोवर (कीठम झील) को वर्ष 2020 में रामसर स्थल घोषित किया गया था। (फुलहर झील पीलीभीत में है जहाँ से गोमती नदी निकलती है)।"
+    }
+  ];
+
+  const quizForm = document.getElementById("quizForm");
+  const optionLetters = ["A", "B", "C", "D"];
+
+  questions.forEach((item, index) => {
+    const card = document.createElement("div");
+    card.className = "q-card";
+    card.id = `card-${index}`;
+
+    let optsHtml = "";
+    item.options.forEach((opt, optIdx) => {
+      optsHtml += `
+        <label class="option-label" id="lbl-${index}-${optIdx}">
+          <input type="radio" name="q${index}" value="${optIdx}" />
+          <span><strong>${optionLetters[optIdx]})</strong> ${opt}</span>
+        </label>
+      `;
+    });
+
+    card.innerHTML = `
+      <div class="q-title">${item.q}</div>
+      <div class="options">${optsHtml}</div>
+      <div class="explanation" id="exp-${index}">
+        <strong>सही उत्तर: ${optionLetters[item.ans]}</strong><br/>
+        <strong>व्याख्या:</strong> ${item.exp}
+      </div>
+    `;
+    quizForm.appendChild(card);
+  });
+
+  let timeLeft = 12 * 60;
+  let isSubmitted = false;
+  const timerEl = document.getElementById("timer");
+
+  const countdown = setInterval(() => {
+    if (isSubmitted) {
+      clearInterval(countdown);
+      return;
+    }
+    const mins = Math.floor(timeLeft / 60);
+    const secs = timeLeft % 60;
+    timerEl.textContent = `समय: ${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+
+    if (timeLeft <= 0) {
+      clearInterval(countdown);
+      submitQuiz();
+    }
+    timeLeft--;
+  }, 1000);
+
+  function submitQuiz() {
+    if (isSubmitted) return;
+    isSubmitted = true;
+    clearInterval(countdown);
+
+    let correct = 0;
+    let wrong = 0;
+    let unattempted = 0;
+
+    questions.forEach((item, index) => {
+      const selected = document.querySelector(`input[name="q${index}"]:checked`);
+      const allInputs = document.querySelectorAll(`input[name="q${index}"]`);
+      allInputs.forEach(inp => inp.disabled = true);
+
+      const correctLabel = document.getElementById(`lbl-${index}-${item.ans}`);
+      correctLabel.classList.add("correct-opt");
+
+      if (!selected) {
+        unattempted++;
+      } else {
+        const userAns = parseInt(selected.value, 10);
+        if (userAns === item.ans) {
+          correct++;
+        } else {
+          wrong++;
+          const wrongLabel = document.getElementById(`lbl-${index}-${userAns}`);
+          wrongLabel.classList.add("wrong-opt");
+        }
+      }
+
+      document.getElementById(`exp-${index}`).style.display = "block";
+    });
+
+    const negativeMarks = wrong * 0.25;
+    const finalScore = (correct - negativeMarks).toFixed(2);
+
+    const statsArea = document.getElementById("statsArea");
+    statsArea.innerHTML = `
+      <div class="stat-item" style="color:#15803d;">सही उत्तर: ${correct}</div>
+      <div class="stat-item" style="color:#dc2626;">गलत उत्तर: ${wrong}</div>
+      <div class="stat-item" style="color:#475569;">छोड़े गए: ${unattempted}</div>
+      <div class="stat-item" style="color:#1d4ed8; font-size:16px;">अंतिम स्कोर: ${finalScore} / 25</div>
+    `;
+
+    document.getElementById("resultBox").style.display = "block";
+    document.getElementById("submitBtn").style.display = "none";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+</script>
+
+</body>
+</html>
