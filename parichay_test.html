@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>भारत का भौगोलिक एवं जनसांख्यिकीय परिचय - Mock Test</title>
+<style>
+  :root {
+    --primary: #1e3a8a;
+    --secondary: #2563eb;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --correct: #16a34a;
+    --wrong: #dc2626;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+  body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 40px; }
+  .header {
+    background: linear-gradient(135deg, #1e3a8a, #2563eb);
+    color: #fff; padding: 16px; text-align: center;
+    position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+  }
+  .header h1 { font-size: 1.15rem; font-weight: 700; }
+  .header .brand { font-size: 0.85rem; color: #dbeafe; margin-top: 2px; }
+  .header .brand a { color: #fde047; text-decoration: none; font-weight: 600; }
+  .top-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    background: #fff; padding: 10px 16px; border-bottom: 1px solid var(--border);
+    position: sticky; top: 68px; z-index: 99; font-size: 0.9rem; font-weight: 600;
+  }
+  .timer { background: #fee2e2; color: #b91c1c; padding: 4px 10px; border-radius: 6px; font-weight: 700; }
+  .container { max-width: 760px; margin: 16px auto; padding: 0 12px; }
+  .info-box {
+    background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 10px;
+    padding: 12px 14px; margin-bottom: 16px; font-size: 0.88rem; color: #1e40af;
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
+  }
+  .q-card {
+    background: var(--card); border-radius: 12px; padding: 16px;
+    margin-bottom: 14px; box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    border: 1px solid var(--border);
+  }
+  .q-title { font-weight: 600; font-size: 1rem; margin-bottom: 12px; color: #0f172a; }
+  .q-num {
+    display: inline-block; background: var(--primary); color: #fff;
+    padding: 2px 8px; border-radius: 6px; font-size: 0.82rem; margin-right: 6px;
+  }
+  .options { display: flex; flex-direction: column; gap: 8px; }
+  .opt-btn {
+    text-align: left; background: #f8fafc; border: 1.5px solid #cbd5e1;
+    border-radius: 8px; padding: 10px 12px; font-size: 0.94rem;
+    cursor: pointer; transition: all 0.15s ease; color: var(--text);
+  }
+  .opt-btn:hover { background: #eff6ff; border-color: var(--secondary); }
+  .opt-btn.selected { background: #dbeafe; border-color: var(--secondary); font-weight: 600; color: #1e3a8a; }
+  .opt-btn.correct-ans { background: #dcfce7 !important; border-color: var(--correct) !important; color: #14532d !important; font-weight: 700; }
+  .opt-btn.wrong-ans { background: #fee2e2 !important; border-color: var(--wrong) !important; color: #7f1d1d !important; }
+  .exp-box {
+    display: none; margin-top: 10px; padding: 10px 12px; border-radius: 8px;
+    background: #f0fdf4; border-left: 4px solid var(--correct); font-size: 0.88rem; color: #166534;
+  }
+  .submit-wrap { text-align: center; margin-top: 20px; }
+  .btn-main {
+    background: var(--primary); color: #fff; border: none; padding: 13px 28px;
+    font-size: 1rem; font-weight: 700; border-radius: 10px; cursor: pointer;
+    box-shadow: 0 4px 12px rgba(30,58,138,0.25); width: 100%; max-width: 320px;
+  }
+  .btn-main:hover { background: #1d4ed8; }
+  .result-card {
+    display: none; background: #fff; border-radius: 14px; padding: 20px;
+    margin-bottom: 20px; border: 2px solid var(--secondary); text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  }
+  .result-card h2 { color: var(--primary); margin-bottom: 12px; font-size: 1.3rem; }
+  .score-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 14px 0;
+  }
+  .stat { background: #f8fafc; padding: 10px; border-radius: 8px; border: 1px solid var(--border); }
+  .stat span { display: block; font-size: 0.8rem; color: var(--muted); }
+  .stat strong { font-size: 1.15rem; }
+  .tg-banner {
+    margin-top: 14px; padding: 10px; background: #eff6ff; border-radius: 8px;
+    font-size: 0.9rem; font-weight: 600; color: #1e40af;
+  }
+  .tg-banner a { color: #2563eb; text-decoration: none; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>भारत का भौगोलिक एवं जनसांख्यिकीय परिचय</h1>
+  <div class="brand">Telegram: <a href="https://t.me/staticgkgsmaster" target="_blank">@staticgkgsmaster</a></div>
+</div>
+
+<div class="top-bar">
+  <div>प्रश्न: <span id="attempted-count">0</span> / 25</div>
+  <div class="timer">⏱ <span id="timer">10:00</span></div>
+</div>
+
+<div class="container">
+  <div class="info-box">
+    <span>📝 कुल प्रश्न: <b>25</b></span>
+    <span>🎯 कुल अंक: <b>25</b></span>
+    <span>⚠️ नेगेटिव मार्किंग: <b>1/4 (-0.25)</b></span>
+  </div>
+
+  <div id="result-box" class="result-card">
+    <h2>📊 परीक्षा परिणाम (Result)</h2>
+    <div class="score-grid">
+      <div class="stat"><span>कुल स्कोर (Total Score)</span><strong id="res-score" style="color:#1e3a8a;">0 / 25</strong></div>
+      <div class="stat"><span>सही उत्तर (Correct)</span><strong id="res-correct" style="color:#16a34a;">0</strong></div>
+      <div class="stat"><span>गलत उत्तर (Wrong)</span><strong id="res-wrong" style="color:#dc2626;">0</strong></div>
+      <div class="stat"><span>छोड़े गए (Skipped)</span><strong id="res-skip" style="color:#64748b;">0</strong></div>
+    </div>
+    <button class="btn-main" onclick="location.reload()" style="margin-top:8px;">🔄 पुनः टेस्ट दें (Restart)</button>
+    <div class="tg-banner">और फ्री टेस्ट व PDF के लिए जुड़ें: <a href="https://t.me/staticgkgsmaster" target="_blank">t.me/staticgkgsmaster</a></div>
+  </div>
+
+  <div id="quiz-container"></div>
+
+  <div class="submit-wrap" id="submit-section">
+    <button class="btn-main" onclick="submitQuiz()">✅ टेस्ट सबमिट करें (Submit)</button>
+  </div>
+</div>
+
+<script>
+const questions = [
+  {
+    q: "भारत के अन्य प्रचलित नामों में निम्नलिखित में से कौन-सा शामिल है?",
+    opts: ["आर्यावर्त", "जम्बूद्वीप", "भारतवर्ष व हिन्दुस्तान", "उपर्युक्त सभी"],
+    ans: 3,
+    exp: "भारत के अन्य नामों में आर्यावर्त, जम्बूद्वीप, भारतवर्ष और हिन्दुस्तान सभी शामिल हैं।"
+  },
+  {
+    q: "ग्लोब पर भारत की भौगोलिक स्थिति किस गोलार्द्ध में अवस्थित है?",
+    opts: ["उत्तरी-पश्चिमी गोलार्द्ध", "उत्तरी-पूर्वी गोलार्द्ध", "दक्षिणी-पूर्वी गोलार्द्ध", "दक्षिणी-पश्चिमी गोलार्द्ध"],
+    ans: 1,
+    exp: "भारत की भौगोलिक स्थिति उत्तरी-पूर्वी गोलार्द्ध में अवस्थित है।"
+  },
+  {
+    q: "भारत का ज्यामितीय आकार (Geometrical Shape) कैसा है?",
+    opts: ["त्रिभुजाकार", "चतुष्कोणीय", "वृत्ताकार", "षट्कोणीय"],
+    ans: 1,
+    exp: "भारत का ज्यामितीय आकार चतुष्कोणीय है।"
+  },
+  {
+    q: "भारत का अक्षांशीय विस्तार कितना है?",
+    opts: ["8°4' उत्तरी अक्षांश से 37°6' उत्तरी अक्षांश", "6°4' उत्तरी अक्षांश से 35°6' उत्तरी अक्षांश", "8°4' दक्षिणी अक्षांश से 37°6' उत्तरी अक्षांश", "9°4' उत्तरी अक्षांश से 38°6' उत्तरी अक्षांश"],
+    ans: 0,
+    exp: "भारत का मुख्य भूमि अक्षांशीय विस्तार 8°4' उत्तरी अक्षांश से 37°6' उत्तरी अक्षांश तक है।"
+  },
+  {
+    q: "भारत का देशांतरीय विस्तार कितना है?",
+    opts: ["67°8' पूर्वी देशांतर से 96°25' पूर्वी देशांतर", "68°7' पूर्वी देशांतर से 97°25' पूर्वी देशांतर", "68°7' पश्चिमी देशांतर से 97°25' पूर्वी देशांतर", "69°7' पूर्वी देशांतर से 98°25' पूर्वी देशांतर"],
+    ans: 1,
+    exp: "भारत का देशांतरीय विस्तार 68°7' पूर्वी देशांतर से 97°25' पूर्वी देशांतर तक है।"
+  },
+  {
+    q: "भारत की उत्तर से दक्षिण तक कुल लम्बाई कितनी है?",
+    opts: ["2,933 किमी.", "3,214 किमी.", "3,412 किमी.", "3,124 किमी."],
+    ans: 1,
+    exp: "भारत की उत्तर से दक्षिण तक लम्बाई 3,214 किमी. है।"
+  },
+  {
+    q: "भारत की पूर्व से पश्चिम तक कुल चौड़ाई कितनी है?",
+    opts: ["3,214 किमी.", "2,833 किमी.", "2,933 किमी.", "3,033 किमी."],
+    ans: 2,
+    exp: "भारत की पूर्व से पश्चिम तक चौड़ाई 2,933 किमी. है।"
+  },
+  {
+    q: "भारत का कुल भौगोलिक क्षेत्रफल कितना है?",
+    opts: ["32,87,263 वर्ग किमी.", "32,78,263 वर्ग किमी.", "31,87,263 वर्ग किमी.", "33,87,263 वर्ग किमी."],
+    ans: 0,
+    exp: "भारत का कुल क्षेत्रफल 32,87,263 वर्ग किमी. है।"
+  },
+  {
+    q: "भारत का क्षेत्रफल विश्व के कुल क्षेत्रफल का कितना प्रतिशत है?",
+    opts: ["1.8%", "2.4%", "3.2%", "4.2%"],
+    ans: 1,
+    exp: "भारत का क्षेत्रफल विश्व के कुल क्षेत्रफल का 2.4% है।"
+  },
+  {
+    q: "क्षेत्रफल की दृष्टि से विश्व में भारत का कौन-सा स्थान है?",
+    opts: ["5वाँ", "6ठा", "7वाँ", "8वाँ"],
+    ans: 2,
+    exp: "क्षेत्रफल की दृष्टि से भारत विश्व में 7वें स्थान पर है (रूस, कनाडा, अमेरिका, चीन, ब्राजील, ऑस्ट्रेलिया के बाद)।"
+  },
+  {
+    q: "भारत की स्थलीय सीमा की कुल लम्बाई कितनी है?",
+    opts: ["11,098.81 किमी.", "15,106.7 किमी.", "15,200.5 किमी.", "14,806.7 किमी."],
+    ans: 1,
+    exp: "भारत की स्थलीय सीमा की लम्बाई 15,106.7 किमी. है।"
+  },
+  {
+    q: "दी गई अध्ययन तालिका के अनुसार भारत की जल तटीय सीमा की लम्बाई कितनी है?",
+    opts: ["7,516.6 किमी.", "11,098.81 किमी.", "15,106.7 किमी.", "6,100.5 किमी."],
+    ans: 1,
+    exp: "इस तालिका के अनुसार भारत की जल तटीय सीमा 11,098.81 किमी. दी गई है।"
+  },
+  {
+    q: "भारत की जलवायु किस प्रकार की है?",
+    opts: ["भूमध्यसागरीय जलवायु", "शीतोष्ण जलवायु", "मानसूनी जलवायु", "टुंड्रा जलवायु"],
+    ans: 2,
+    exp: "भारत की जलवायु मानसूनी जलवायु है।"
+  },
+  {
+    q: "2011 की जनगणना के अनुसार भारत की कुल जनसंख्या कितनी है?",
+    opts: ["1,21,08,54,977", "1,21,05,69,573", "1,22,08,54,977", "1,20,08,54,977"],
+    ans: 0,
+    exp: "2011 की जनगणना के अनुसार भारत की कुल जनसंख्या 1,21,08,54,977 है।"
+  },
+  {
+    q: "2011 की जनगणना के अनुसार विश्व की कुल जनसंख्या का कितना प्रतिशत भारत में निवास करता है?",
+    opts: ["15.5%", "16.6%", "17.5%", "18.2%"],
+    ans: 2,
+    exp: "2011 की जनगणना के अनुसार भारत में विश्व की कुल जनसंख्या का 17.5% हिस्सा निवास करता है।"
+  },
+  {
+    q: "2011 की जनगणना के अनुसार भारत की दशकीय जनसंख्या वृद्धि दर (Decadal Growth Rate) कितने प्रतिशत है?",
+    opts: ["16.64%", "17.64%", "18.64%", "21.54%"],
+    ans: 1,
+    exp: "2011 की जनगणना के अनुसार भारत की दशकीय जनसंख्या वृद्धि दर 17.64% है।"
+  },
+  {
+    q: "2011 की जनगणना के अनुसार भारत की कुल जनसंख्या में ग्रामीण और शहरी जनसंख्या का प्रतिशत क्रमशः कितना है?",
+    opts: ["68.84% और 31.16%", "70.16% और 29.84%", "65.46% और 34.54%", "66.84% और 33.16%"],
+    ans: 0,
+    exp: "ग्रामीण जनसंख्या 83.37 करोड़ (68.84%) तथा शहरी जनसंख्या 37.71 करोड़ (31.16%) है।"
+  },
+  {
+    q: "2011 की जनगणना के अनुसार भारत में पुरुष और महिला जनसंख्या क्रमशः कितनी है?",
+    opts: ["62,32,70,258 और 58,75,84,719", "60,32,70,258 और 60,75,84,719", "63,32,70,258 और 57,75,84,719", "61,32,70,258 और 59,75,84,719"],
+    ans: 0,
+    exp: "पुरुष जनसंख्या 62,32,70,258 तथा महिला जनसंख्या 58,75,84,719 है।"
+  },
+  {
+    q: "2011 की जनगणना के अनुसार भारत का लिंगानुपात (प्रति हजार पुरुषों पर) कितना है?",
+    opts: ["918", "933", "943", "948"],
+    ans: 2,
+    exp: "2011 की जनगणना के अनुसार भारत का लिंगानुपात 943 प्रति हजार पुरुष है।"
+  },
+  {
+    q: "2011 की जनगणना के अनुसार भारत का शिशु लिंगानुपात (प्रति हजार पुरुषों पर) कितना है?",
+    opts: ["914", "918", "927", "943"],
+    ans: 1,
+    exp: "भारत का शिशु लिंगानुपात 918 प्रति हजार पुरुष है।"
+  },
+  {
+    q: "2011 की जनगणना के अनुसार भारत का जनसंख्या घनत्व कितना है?",
+    opts: ["325 व्यक्ति / वर्ग किमी.", "362 व्यक्ति / वर्ग किमी.", "382 व्यक्ति / वर्ग किमी.", "392 व्यक्ति / वर्ग किमी."],
+    ans: 2,
+    exp: "भारत का जनसंख्या घनत्व 382 व्यक्ति / वर्ग किमी. है।"
+  },
+  {
+    q: "2011 की जनगणना के अनुसार भारत की कुल साक्षरता दर कितने प्रतिशत है?",
+    opts: ["73.04%", "74.04%", "75.04%", "76.04%"],
+    ans: 1,
+    exp: "भारत की कुल साक्षरता दर 74.04% है।"
+  },
+  {
+    q: "2011 की जनगणना के अनुसार भारत की पुरुष साक्षरता और महिला साक्षरता दर क्रमशः कितनी है?",
+    opts: ["82.14% और 65.46%", "80.14% और 64.46%", "84.14% और 66.46%", "81.14% और 63.46%"],
+    ans: 0,
+    exp: "पुरुष साक्षरता 82.14% तथा महिला साक्षरता 65.46% है।"
+  },
+  {
+    q: "2011 की जनगणना के अनुसार भारत की कुल जनसंख्या में अनुसूचित जाति (SC) और अनुसूचित जनजाति (ST) का प्रतिशत क्रमशः कितना है?",
+    opts: ["16.6% और 8.6%", "15.6% और 7.6%", "17.6% और 9.6%", "14.6% और 8.2%"],
+    ans: 0,
+    exp: "SC जनसंख्या 20,13,78,086 (16.6%) तथा ST जनसंख्या 10,42,81,034 (8.6%) है।"
+  },
+  {
+    q: "भारत में क्रमशः राज्यों, केंद्र शासित प्रदेशों, स्थलरूद्ध राज्यों तथा स्थलीय सीमा से जुड़े देशों की संख्या कितनी है?",
+    opts: ["28, 8, 5 और 7", "29, 7, 5 और 7", "28, 8, 6 और 7", "28, 9, 5 और 8"],
+    ans: 0,
+    exp: "भारत में 28 राज्य, 8 केंद्र शासित प्रदेश, 5 स्थलरूद्ध राज्य और स्थलीय सीमा से जुड़े 7 देश हैं (अंतर्राष्ट्रीय सीमा से जुड़े राज्य/UT: 18)।"
+  }
+];
+
+let userAns = new Array(questions.length).fill(null);
+let isSubmitted = false;
+let timeLeft = 600; // 10 minutes
+
+function renderQuiz() {
+  const container = document.getElementById("quiz-container");
+  container.innerHTML = questions.map((item, idx) => `
+    <div class="q-card" id="qcard-${idx}">
+      <div class="q-title"><span class="q-num">Q.${idx + 1}</span> ${item.q}</div>
+      <div class="options">
+        ${item.opts.map((opt, oIdx) => `
+          <button class="opt-btn" id="opt-${idx}-${oIdx}" onclick="selectOpt(${idx}, ${oIdx})">
+            ${String.fromCharCode(65 + oIdx)}. ${opt}
+          </button>
+        `).join("")}
+      </div>
+      <div class="exp-box" id="exp-${idx}">💡 <b>व्याख्या:</b> ${item.exp}</div>
+    </div>
+  `).join("");
+}
+
+function selectOpt(qIdx, oIdx) {
+  if (isSubmitted) return;
+  userAns[qIdx] = oIdx;
+  for (let i = 0; i < 4; i++) {
+    document.getElementById(`opt-${qIdx}-${i}`).classList.remove("selected");
+  }
+  document.getElementById(`opt-${qIdx}-${oIdx}`).classList.add("selected");
+  const attempted = userAns.filter(x => x !== null).length;
+  document.getElementById("attempted-count").innerText = attempted;
+}
+
+function submitQuiz() {
+  if (isSubmitted) return;
+  isSubmitted = true;
+  clearInterval(timerInterval);
+
+  let correct = 0, wrong = 0, skip = 0;
+
+  questions.forEach((item, idx) => {
+    const chosen = userAns[idx];
+    const correctBtn = document.getElementById(`opt-${idx}-${item.ans}`);
+    correctBtn.classList.add("correct-ans");
+
+    if (chosen === null) {
+      skip++;
+    } else if (chosen === item.ans) {
+      correct++;
+    } else {
+      wrong++;
+      document.getElementById(`opt-${idx}-${chosen}`).classList.add("wrong-ans");
+    }
+    document.getElementById(`exp-${idx}`).style.display = "block";
+  });
+
+  const finalScore = (correct * 1) - (wrong * 0.25);
+  document.getElementById("res-score").innerText = `${finalScore.toFixed(2)} / 25`;
+  document.getElementById("res-correct").innerText = correct;
+  document.getElementById("res-wrong").innerText = wrong;
+  document.getElementById("res-skip").innerText = skip;
+
+  document.getElementById("result-box").style.display = "block";
+  document.getElementById("submit-section").style.display = "none";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+const timerInterval = setInterval(() => {
+  if (isSubmitted) return;
+  timeLeft--;
+  const mins = Math.floor(timeLeft / 60);
+  const secs = timeLeft % 60;
+  document.getElementById("timer").innerText = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+  if (timeLeft <= 0) submitQuiz();
+}, 1000);
+
+renderQuiz();
+</script>
+</body>
+</html>
