@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>भारत के प्रमुख वानिकी शोध संस्थान - Mock Test</title>
+<style>
+  :root {
+    --primary: #14532d;
+    --secondary: #16a34a;
+    --bg: #f0fdf4;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --correct: #15803d;
+    --wrong: #dc2626;
+    --border: #dcfce7;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+  body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 40px; }
+  .header {
+    background: linear-gradient(135deg, #14532d, #16a34a);
+    color: #fff; padding: 16px; text-align: center;
+    position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+  }
+  .header h1 { font-size: 1.15rem; font-weight: 700; }
+  .header .brand { font-size: 0.85rem; color: #dcfce7; margin-top: 2px; }
+  .header .brand a { color: #fde047; text-decoration: none; font-weight: 600; }
+  .top-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    background: #fff; padding: 10px 16px; border-bottom: 1px solid #cbd5e1;
+    position: sticky; top: 68px; z-index: 99; font-size: 0.9rem; font-weight: 600;
+  }
+  .timer { background: #fee2e2; color: #b91c1c; padding: 4px 10px; border-radius: 6px; font-weight: 700; }
+  .container { max-width: 760px; margin: 16px auto; padding: 0 12px; }
+  .info-box {
+    background: #dcfce7; border: 1px solid #86efac; border-radius: 10px;
+    padding: 12px 14px; margin-bottom: 16px; font-size: 0.88rem; color: #14532d;
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
+  }
+  .q-card {
+    background: var(--card); border-radius: 12px; padding: 16px;
+    margin-bottom: 14px; box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    border: 1px solid #e2e8f0;
+  }
+  .q-title { font-weight: 600; font-size: 1rem; margin-bottom: 12px; color: #0f172a; }
+  .q-num {
+    display: inline-block; background: var(--primary); color: #fff;
+    padding: 2px 8px; border-radius: 6px; font-size: 0.82rem; margin-right: 6px;
+  }
+  .options { display: flex; flex-direction: column; gap: 8px; }
+  .opt-btn {
+    text-align: left; background: #f8fafc; border: 1.5px solid #cbd5e1;
+    border-radius: 8px; padding: 10px 12px; font-size: 0.94rem;
+    cursor: pointer; transition: all 0.15s ease; color: var(--text);
+  }
+  .opt-btn:hover { background: #f0fdf4; border-color: var(--secondary); }
+  .opt-btn.selected { background: #dcfce7; border-color: var(--secondary); font-weight: 600; color: #14532d; }
+  .opt-btn.correct-ans { background: #bbf7d0 !important; border-color: var(--correct) !important; color: #14532d !important; font-weight: 700; }
+  .opt-btn.wrong-ans { background: #fee2e2 !important; border-color: var(--wrong) !important; color: #7f1d1d !important; }
+  .exp-box {
+    display: none; margin-top: 10px; padding: 10px 12px; border-radius: 8px;
+    background: #f0fdf4; border-left: 4px solid var(--secondary); font-size: 0.88rem; color: #14532d;
+  }
+  .submit-wrap { text-align: center; margin-top: 20px; }
+  .btn-main {
+    background: var(--primary); color: #fff; border: none; padding: 13px 28px;
+    font-size: 1rem; font-weight: 700; border-radius: 10px; cursor: pointer;
+    box-shadow: 0 4px 12px rgba(20,83,45,0.25); width: 100%; max-width: 320px;
+  }
+  .btn-main:hover { background: #15803d; }
+  .result-card {
+    display: none; background: #fff; border-radius: 14px; padding: 20px;
+    margin-bottom: 20px; border: 2px solid var(--secondary); text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  }
+  .result-card h2 { color: var(--primary); margin-bottom: 12px; font-size: 1.3rem; }
+  .score-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 14px 0;
+  }
+  .stat { background: #f8fafc; padding: 10px; border-radius: 8px; border: 1px solid #e2e8f0; }
+  .stat span { display: block; font-size: 0.8rem; color: var(--muted); }
+  .stat strong { font-size: 1.15rem; }
+  .tg-banner {
+    margin-top: 14px; padding: 10px; background: #dcfce7; border-radius: 8px;
+    font-size: 0.9rem; font-weight: 600; color: #14532d;
+  }
+  .tg-banner a { color: #15803d; text-decoration: none; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>🌲 भारत के प्रमुख वानिकी शोध संस्थान</h1>
+  <div class="brand">Telegram: <a href="https://t.me/staticgkgsmaster" target="_blank">@staticgkgsmaster</a></div>
+</div>
+
+<div class="top-bar">
+  <div>प्रयास: <span id="attempted-count">0</span> / 20</div>
+  <div class="timer">⏱ <span id="timer">10:00</span></div>
+</div>
+
+<div class="container">
+  <div class="info-box">
+    <span>📝 कुल प्रश्न: <b>20</b></span>
+    <span>🎯 कुल अंक: <b>20</b></span>
+    <span>⚠️ नेगेटिव मार्किंग: <b>1/4 (-0.25)</b></span>
+  </div>
+
+  <div id="result-box" class="result-card">
+    <h2>📊 परीक्षा परिणाम (Result)</h2>
+    <div class="score-grid">
+      <div class="stat"><span>कुल स्कोर (Total Score)</span><strong id="res-score" style="color:#14532d;">0 / 20</strong></div>
+      <div class="stat"><span>सही उत्तर (Correct)</span><strong id="res-correct" style="color:#16a34a;">0</strong></div>
+      <div class="stat"><span>गलत उत्तर (Wrong)</span><strong id="res-wrong" style="color:#dc2626;">0</strong></div>
+      <div class="stat"><span>छोड़े गए (Skipped)</span><strong id="res-skip" style="color:#64748b;">0</strong></div>
+    </div>
+    <button class="btn-main" onclick="location.reload()" style="margin-top:8px;">🔄 पुनः टेस्ट दें (Restart)</button>
+    <div class="tg-banner">और फ्री टेस्ट व PDF के लिए जुड़ें: <a href="https://t.me/staticgkgsmaster" target="_blank">t.me/staticgkgsmaster</a></div>
+  </div>
+
+  <div id="quiz-container"></div>
+
+  <div class="submit-wrap" id="submit-section">
+    <button class="btn-main" onclick="submitQuiz()">✅ टेस्ट सबमिट करें (Submit)</button>
+  </div>
+</div>
+
+<script>
+const questions = [
+  {
+    q: "भारत का सबसे पुराना 'फॉरेस्ट रिसर्च इंस्टीट्यूट' (FRI) कहाँ स्थित है?",
+    opts: ["शिमला (हिमाचल प्रदेश)", "देहरादून (उत्तराखण्ड)", "भोपाल (मध्य प्रदेश)", "बेंगलुरु (कर्नाटक)"],
+    ans: 1,
+    exp: "फॉरेस्ट रिसर्च इंस्टीट्यूट देहरादून (उत्तराखण्ड) में स्थित है, जिसकी स्थापना 1906 में हुई थी।"
+  },
+  {
+    q: "देहरादून स्थित 'फॉरेस्ट रिसर्च इंस्टीट्यूट' की स्थापना किस वर्ष की गई थी?",
+    opts: ["1906", "1938", "1962", "1977"],
+    ans: 0,
+    exp: "फॉरेस्ट रिसर्च इंस्टीट्यूट (देहरादून) की स्थापना वर्ष 1906 में हुई थी।"
+  },
+  {
+    q: "'इंस्टीट्यूट ऑफ वुड साइन्स एण्ड टेक्नोलॉजी' कहाँ स्थित है?",
+    opts: ["कोयम्बटूर (तमिलनाडु)", "बेंगलुरु (कर्नाटक)", "हैदराबाद (तेलंगाना)", "राँची (झारखण्ड)"],
+    ans: 1,
+    exp: "इंस्टीट्यूट ऑफ वुड साइन्स एण्ड टेक्नोलॉजी बेंगलुरु (कर्नाटक) में स्थित है (स्थापना: 1938)।"
+  },
+  {
+    q: "1962 में स्थापित 'इण्डियन प्लाईवुड इण्डस्ट्रीज रिसर्च एण्ड ट्रेनिंग' संस्थान किस शहर में स्थित है?",
+    opts: ["प्रयागराज (उत्तर प्रदेश)", "जबलपुर (मध्य प्रदेश)", "बेंगलुरु (कर्नाटक)", "जोरहाट (असम)"],
+    ans: 2,
+    exp: "वुड साइन्स और प्लाईवुड इण्डस्ट्रीज रिसर्च दोनों संस्थान बेंगलुरु (कर्नाटक) में स्थित हैं।"
+  },
+  {
+    q: "'हिमालयन फॉरेस्ट रिसर्च इंस्टीट्यूट' कहाँ स्थित है?",
+    opts: ["अल्मोड़ा (उत्तराखण्ड)", "देहरादून (उत्तराखण्ड)", "शिमला (हिमाचल प्रदेश)", "जोधपुर (राजस्थान)"],
+    ans: 2,
+    exp: "हिमालयन फॉरेस्ट रिसर्च इंस्टीट्यूट शिमला (हिमाचल प्रदेश) में स्थित है (स्थापना: 1977)।"
+  },
+  {
+    q: "'उष्णकटिबंधीय वनस्पति उद्यान और अनुसंधान' संस्थान कहाँ स्थित है?",
+    opts: ["तिरुवनंतपुरम (केरल)", "कोयम्बटूर (तमिलनाडु)", "हैदराबाद (तेलंगाना)", "बेंगलुरु (कर्नाटक)"],
+    ans: 0,
+    exp: "उष्णकटिबंधीय वनस्पति उद्यान और अनुसंधान तिरुवनंतपुरम (केरल) में स्थित है (स्थापना: 1979)।"
+  },
+  {
+    q: "'इण्डियन इंस्टीट्यूट ऑफ फॉरेस्ट मैनेजमेंट' (IIFM) कहाँ स्थित है?",
+    opts: ["जबलपुर (मध्य प्रदेश)", "भोपाल (मध्य प्रदेश)", "छिंदवाड़ा (मध्य प्रदेश)", "राँची (झारखण्ड)"],
+    ans: 1,
+    exp: "इण्डियन इंस्टीट्यूट ऑफ फॉरेस्ट मैनेजमेंट भोपाल (मध्य प्रदेश) में स्थित है (स्थापना: 1982)।"
+  },
+  {
+    q: "'एरिड फॉरेस्ट रिसर्च इंस्टीट्यूट' (AFRI) कहाँ स्थित है?",
+    opts: ["जोधपुर (राजस्थान)", "भोपाल (मध्य प्रदेश)", "प्रयागराज (उत्तर प्रदेश)", "शिमला (हिमाचल प्रदेश)"],
+    ans: 0,
+    exp: "एरिड फॉरेस्ट रिसर्च इंस्टीट्यूट जोधपुर (राजस्थान) में स्थित है, जिसकी स्थापना 1985 में हुई थी।"
+  },
+  {
+    q: "मध्य प्रदेश के जबलपुर में निम्नलिखित में से कौन-सा संस्थान स्थित है?",
+    opts: ["इण्डियन इंस्टीट्यूट ऑफ फॉरेस्ट मैनेजमेंट", "ट्रॉपिकल फॉरेस्ट रिसर्च इंस्टीट्यूट", "इंस्टीट्यूट ऑफ फॉरेस्ट्री रिसर्च एण्ड ह्यूमन रिसोर्स", "रेन फॉरेस्ट रिसर्च इंस्टीट्यूट"],
+    ans: 1,
+    exp: "ट्रॉपिकल फॉरेस्ट रिसर्च इंस्टीट्यूट जबलपुर (मध्य प्रदेश) में स्थित है (स्थापना: 1988)।"
+  },
+  {
+    q: "'रेन फॉरेस्ट रिसर्च इंस्टीट्यूट' किस राज्य में स्थित है?",
+    opts: ["केरल (तिरुवनंतपुरम)", "असम (जोरहाट)", "तमिलनाडु (कोयम्बटूर)", "हिमाचल प्रदेश (शिमला)"],
+    ans: 1,
+    exp: "रेन फॉरेस्ट रिसर्च इंस्टीट्यूट जोरहाट (असम) में स्थित है (स्थापना: 1988)।"
+  },
+  {
+    q: "'इंस्टीट्यूट ऑफ फॉरेस्ट जेनेटिक्स एण्ड ट्री ब्रीडिंग' कहाँ स्थित है?",
+    opts: ["कोयम्बटूर (तमिलनाडु)", "तिरुवनंतपुरम (केरल)", "हैदराबाद (तेलंगाना)", "बेंगलुरु (कर्नाटक)"],
+    ans: 0,
+    exp: "इंस्टीट्यूट ऑफ फॉरेस्ट जेनेटिक्स एण्ड ट्री ब्रीडिंग कोयम्बटूर (तमिलनाडु) में स्थित है (स्थापना: 1988)।"
+  },
+  {
+    q: "'जी.बी. पंत हिमालयी पर्यावरण एवं विकास संस्थान' कहाँ स्थित है?",
+    opts: ["शिमला (हिमाचल प्रदेश)", "देहरादून (उत्तराखण्ड)", "अल्मोड़ा (उत्तराखण्ड)", "प्रयागराज (उत्तर प्रदेश)"],
+    ans: 2,
+    exp: "जी.बी. पंत हिमालयी पर्यावरण एवं विकास संस्थान अल्मोड़ा (उत्तराखण्ड) में स्थित है (स्थापना: 1988)।"
+  },
+  {
+    q: "उत्तर प्रदेश के प्रयागराज में स्थित वानिकी संस्थान कौन-सा है?",
+    opts: ["सेण्टर ऑफ सोशल फॉरेस्ट्री एण्ड इको रिहैबिलिटेशन", "इंस्टीट्यूट ऑफ फॉरेस्ट प्रोडक्टिविटी", "फॉरेस्ट रिसर्च इंस्टीट्यूट", "इंस्टीट्यूट ऑफ फॉरेस्ट जेनेटिक्स"],
+    ans: 0,
+    exp: "सेण्टर ऑफ सोशल फॉरेस्ट्री एण्ड इको रिहैबिलिटेशन प्रयागराज (उत्तर प्रदेश) में स्थित है (स्थापना: 1992)।"
+  },
+  {
+    q: "'इंस्टीट्यूट ऑफ फॉरेस्ट प्रोडक्टिविटी' कहाँ स्थित है?",
+    opts: ["राँची (झारखण्ड)", "भोपाल (मध्य प्रदेश)", "जोरहाट (असम)", "जोधपुर (राजस्थान)"],
+    ans: 0,
+    exp: "इंस्टीट्यूट ऑफ फॉरेस्ट प्रोडक्टिविटी राँची (झारखण्ड) में स्थित है (स्थापना: 1993)।"
+  },
+  {
+    q: "1995 में स्थापित 'इंस्टीट्यूट ऑफ फॉरेस्ट्री रिसर्च एण्ड ह्यूमन रिसोर्स' कहाँ स्थित है?",
+    opts: ["भोपाल (मध्य प्रदेश)", "जबलपुर (मध्य प्रदेश)", "छिंदवाड़ा (मध्य प्रदेश)", "अल्मोड़ा (उत्तराखण्ड)"],
+    ans: 2,
+    exp: "इंस्टीट्यूट ऑफ फॉरेस्ट्री रिसर्च एण्ड ह्यूमन रिसोर्स छिंदवाड़ा (मध्य प्रदेश) में स्थित है (स्थापना: 1995)।"
+  },
+  {
+    q: "'एडवांस सेण्टर फॉर बायोटेक्नोलॉजी एण्ड मैंग्रोव फॉरेस्ट्स' कहाँ स्थित है?",
+    opts: ["हैदराबाद (तेलंगाना)", "तिरुवनंतपुरम (केरल)", "कोयम्बटूर (तमिलनाडु)", "बेंगलुरु (कर्नाटक)"],
+    ans: 0,
+    exp: "एडवांस सेण्टर फॉर बायोटेक्नोलॉजी एण्ड मैंग्रोव फॉरेस्ट्स हैदराबाद (तेलंगाना) में स्थित है (स्थापना: 1997)।"
+  },
+  {
+    q: "निम्नलिखित में से किस संस्थान की स्थापना वर्ष 1988 में नहीं हुई थी?",
+    opts: ["ट्रॉपिकल फॉरेस्ट रिसर्च इंस्टीट्यूट (जबलपुर)", "रेन फॉरेस्ट रिसर्च इंस्टीट्यूट (जोरहाट)", "जी.बी. पंत हिमालयी पर्यावरण एवं विकास संस्थान (अल्मोड़ा)", "इण्डियन इंस्टीट्यूट ऑफ फॉरेस्ट मैनेजमेंट (भोपाल)"],
+    ans: 3,
+    exp: "इण्डियन इंस्टीट्यूट ऑफ फॉरेस्ट मैनेजमेंट (भोपाल) की स्थापना 1982 में हुई थी, जबकि बाकी तीनों की स्थापना 1988 में हुई।"
+  },
+  {
+    q: "निम्नलिखित में से कौन-सा वानिकी शोध संस्थान मध्य प्रदेश में स्थित नहीं है?",
+    opts: ["भोपाल", "जबलपुर", "छिंदवाड़ा", "राँची"],
+    ans: 3,
+    exp: "राँची (झारखण्ड) में इंस्टीट्यूट ऑफ फॉरेस्ट प्रोडक्टिविटी स्थित है; भोपाल, जबलपुर और छिंदवाड़ा मध्य प्रदेश में हैं।"
+  },
+  {
+    q: "वर्ष 1973 में 'चिपको आंदोलन' की शुरुआत किस क्षेत्र एवं जिले से की गई थी?",
+    opts: ["कुमाऊँ क्षेत्र के अल्मोड़ा जिले से", "गढ़वाल क्षेत्र के चमोली जिले से", "शिमला क्षेत्र के किन्नौर जिले से", "गढ़वाल क्षेत्र के देहरादून जिले से"],
+    ans: 1,
+    exp: "1973 में 'चिपको आंदोलन' की शुरुआत गढ़वाल क्षेत्र के चमोली जिले से की गई थी।"
+  },
+  {
+    q: "स्थापना वर्ष के अनुसार निम्नलिखित संस्थानों का सही सुमेल कौन-सा है?",
+    opts: ["फॉरेस्ट रिसर्च इंस्टीट्यूट (देहरादून) - 1906", "एरिड फॉरेस्ट रिसर्च इंस्टीट्यूट (जोधपुर) - 1985", "इंस्टीट्यूट ऑफ फॉरेस्ट प्रोडक्टिविटी (राँची) - 1993", "उपर्युक्त सभी सही हैं"],
+    ans: 3,
+    exp: "तीनों संस्थानों के स्थापना वर्ष बिल्कुल सही सुमेलित हैं: देहरादून (1906), जोधपुर (1985) और राँची (1993)।"
+  }
+];
+
+let userAns = new Array(questions.length).fill(null);
+let isSubmitted = false;
+let timeLeft = 600; // 10 minutes
+
+function renderQuiz() {
+  const container = document.getElementById("quiz-container");
+  container.innerHTML = questions.map((item, idx) => `
+    <div class="q-card" id="qcard-${idx}">
+      <div class="q-title"><span class="q-num">Q.${idx + 1}</span> ${item.q}</div>
+      <div class="options">
+        ${item.opts.map((opt, oIdx) => `
+          <button class="opt-btn" id="opt-${idx}-${oIdx}" onclick="selectOpt(${idx}, ${oIdx})">
+            ${String.fromCharCode(65 + oIdx)}. ${opt}
+          </button>
+        `).join("")}
+      </div>
+      <div class="exp-box" id="exp-${idx}">💡 <b>व्याख्या:</b> ${item.exp}</div>
+    </div>
+  `).join("");
+}
+
+function selectOpt(qIdx, oIdx) {
+  if (isSubmitted) return;
+  userAns[qIdx] = oIdx;
+  for (let i = 0; i < 4; i++) {
+    document.getElementById(`opt-${qIdx}-${i}`).classList.remove("selected");
+  }
+  document.getElementById(`opt-${qIdx}-${oIdx}`).classList.add("selected");
+  const attempted = userAns.filter(x => x !== null).length;
+  document.getElementById("attempted-count").innerText = attempted;
+}
+
+function submitQuiz() {
+  if (isSubmitted) return;
+  isSubmitted = true;
+  clearInterval(timerInterval);
+
+  let correct = 0, wrong = 0, skip = 0;
+
+  questions.forEach((item, idx) => {
+    const chosen = userAns[idx];
+    const correctBtn = document.getElementById(`opt-${idx}-${item.ans}`);
+    correctBtn.classList.add("correct-ans");
+
+    if (chosen === null) {
+      skip++;
+    } else if (chosen === item.ans) {
+      correct++;
+    } else {
+      wrong++;
+      document.getElementById(`opt-${idx}-${chosen}`).classList.add("wrong-ans");
+    }
+    document.getElementById(`exp-${idx}`).style.display = "block";
+  });
+
+  const finalScore = (correct * 1) - (wrong * 0.25);
+  document.getElementById("res-score").innerText = `${finalScore.toFixed(2)} / 20`;
+  document.getElementById("res-correct").innerText = correct;
+  document.getElementById("res-wrong").innerText = wrong;
+  document.getElementById("res-skip").innerText = skip;
+
+  document.getElementById("result-box").style.display = "block";
+  document.getElementById("submit-section").style.display = "none";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+const timerInterval = setInterval(() => {
+  if (isSubmitted) return;
+  timeLeft--;
+  const mins = Math.floor(timeLeft / 60);
+  const secs = timeLeft % 60;
+  document.getElementById("timer").innerText = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+  if (timeLeft <= 0) submitQuiz();
+}, 1000);
+
+renderQuiz();
+</script>
+</body>
+</html>
